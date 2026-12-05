@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,15 +22,15 @@
       </a>
 
       <nav class="nav-links" id="nav-links">
-        <a class="active" href="./index.html" data-i18n="nav.home">Trang chủ</a>
-        <a href="./commands.html" data-i18n="nav.commands">Lệnh</a>
-        <a href="./legal.html" data-i18n="nav.legal">Điều khoản</a>
-        <a href="./privacy.html" data-i18n="nav.privacy">Quyền riêng tư</a>
+        <a class="active" href="./index.html" data-i18n="nav.home">Home</a>
+        <a href="./commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="./legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="lang-toggle" type="button">🌐 VI → EN</button>
-        <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Mời bot</a>
+        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Invite bot</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
       </div>
     </div>
@@ -39,16 +39,16 @@
   <main>
     <section class="container hero">
       <div>
-        <h1 data-i18n="hero.title">Bot Discord cho nhạc, chống spam và vài thứ vui vui</h1>
-        <p data-i18n="hero.subtitle">DukeTheBot phát nhạc trong kênh voice, bắt tài khoản spam bằng một kênh bẫy rồi cho họ khiếu nại qua DM, và tách nền ảnh ngay trên máy chủ của bot để làm emoji hoặc sticker. Ngoài ra còn có tra cứu Valorant, giveaway và ảnh chó mèo.</p>
+        <h1 data-i18n="hero.title">A Discord bot for music, spam control and a few fun extras</h1>
+        <p data-i18n="hero.subtitle">DukeTheBot plays music in voice channels, catches spam accounts with a honeypot channel and lets them appeal by DM, and removes image backgrounds on its own server so you can turn them into emojis or stickers. It also does Valorant lookups, giveaways and cat and dog pictures.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" data-invite-link href="#" data-i18n="hero.ctaInvite">Mời bot vào server</a>
-          <a class="btn btn-secondary" href="./commands.html" data-i18n="hero.ctaCommands">Xem danh sách lệnh</a>
+          <a class="btn btn-primary" data-invite-link href="#" data-i18n="hero.ctaInvite">Add to your server</a>
+          <a class="btn btn-secondary" href="./commands.html" data-i18n="hero.ctaCommands">See all commands</a>
         </div>
         <div class="hero-meta">
-          <span>✓ <span data-i18n="hero.meta1">Mỗi server cấu hình riêng</span></span>
-          <span>✓ <span data-i18n="hero.meta2">Không xin quyền Administrator</span></span>
-          <span>✓ <span data-i18n="hero.meta3">Miễn phí</span></span>
+          <span>✓ <span data-i18n="hero.meta1">Settings per server</span></span>
+          <span>✓ <span data-i18n="hero.meta2">No Administrator permission</span></span>
+          <span>✓ <span data-i18n="hero.meta3">Free to use</span></span>
         </div>
       </div>
       <div class="hero-art">
@@ -61,55 +61,55 @@
     <section class="container section">
       <div class="sheet">
         <div class="sheet-head">
-          <h2 data-i18n="features.title">Tính năng</h2>
-          <p data-i18n="features.sub">Bot lưu gì và lưu bao lâu được ghi rõ ở trang Quyền riêng tư.</p>
+          <h2 data-i18n="features.title">Features</h2>
+          <p data-i18n="features.sub">The Privacy page lists what the bot stores and for how long.</p>
         </div>
         <div class="features">
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🎵</div>
           <div>
-            <h3 data-i18n="f1.title">Nghe nhạc</h3>
-            <p data-i18n="f1.desc">Phát từ YouTube (cả playlist và Mix/Radio), SoundCloud, Spotify và link trực tiếp. Bảng Đang phát có nút chỉnh âm lượng, tạm dừng, bỏ qua và dừng.</p>
+            <h3 data-i18n="f1.title">Music</h3>
+            <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop.</p>
             <div class="tag-row"><span class="chip">/play</span><span class="chip">/queue</span><span class="chip">/loop</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🛡️</div>
           <div>
-            <h3 data-i18n="f2.title">Spam Catch và khiếu nại qua DM</h3>
-            <p data-i18n="f2.desc">Ai nhắn vào kênh bẫy sẽ bị xoá tin, bị timeout và bị dọn các tin vừa gửi ở kênh khác. Bot nhắn riêng cho người đó một nút khiếu nại, và đơn khiếu nại mở thành một kênh ticket chỉ admin thấy.</p>
+            <h3 data-i18n="f2.title">Spam Catch and DM appeals</h3>
+            <p data-i18n="f2.desc">Anyone who posts in the honeypot channel has the message deleted, gets timed out, and has their recent messages in other channels cleaned up. The bot DMs them an appeal button, and the appeal opens a ticket channel only admins can see.</p>
             <div class="tag-row"><span class="chip">/setup spamcatch</span><span class="chip">/setup antispam</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">✂️</div>
           <div>
-            <h3 data-i18n="f3.title">Tách nền làm emoji hoặc sticker</h3>
-            <p data-i18n="f3.desc">Dùng /removebg, hoặc chuột phải vào tin nhắn có ảnh rồi chọn Ứng dụng → Tách nền. Model IS-Net chạy trên máy chủ của bot nên không tốn phí API. Ảnh ra là PNG 320×320, có thể thêm viền trắng, và thêm vào server bằng một nút.</p>
+            <h3 data-i18n="f3.title">Background removal for emojis and stickers</h3>
+            <p data-i18n="f3.desc">Use /removebg, or right-click a message with an image and pick Apps → Remove background. The IS-Net model runs on the bot’s own server, so there are no API fees. You get a 320×320 PNG, with an optional white outline, and one button adds it to the server.</p>
             <div class="tag-row"><span class="chip">/removebg</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🎯</div>
           <div>
-            <h3 data-i18n="f4.title">Tra cứu Valorant</h3>
-            <p data-i18n="f4.desc">Tạo ảnh thẻ có rank hiện tại, peak rank, tỉ lệ headshot, ADR, KDA và tỉ lệ thắng theo vai trò, tính trên 10 trận rank gần nhất.</p>
+            <h3 data-i18n="f4.title">Valorant lookup</h3>
+            <p data-i18n="f4.desc">Makes a stat card with current and peak rank, headshot rate, ADR, KDA and win rate by role, based on the last 10 ranked matches.</p>
             <div class="tag-row"><span class="chip">/valorant</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🎉</div>
           <div>
-            <h3 data-i18n="f5.title">Giveaway và vòng quay voice</h3>
-            <p data-i18n="f5.desc">Giveaway có nút tham gia, đếm ngược, và vẫn chạy tiếp khi bot khởi động lại. /giveaway voice chọn ngẫu nhiên người trong kênh voice và gửi ảnh GIF vòng quay.</p>
+            <h3 data-i18n="f5.title">Giveaways and voice wheel</h3>
+            <p data-i18n="f5.desc">Giveaways have a join button and a countdown, and keep running after the bot restarts. /giveaway voice picks someone in a voice channel at random and posts a spinning wheel GIF.</p>
             <div class="tag-row"><span class="chip">/giveaway start</span><span class="chip">/giveaway voice</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🐱</div>
           <div>
-            <h3 data-i18n="f6.title">Video, chó mèo và tiện ích</h3>
-            <p data-i18n="f6.desc">Đăng lại video công khai từ Facebook hoặc Instagram để xem ngay trong Discord. Video chỉ đi qua bộ nhớ, không ghi ra ổ đĩa. /cat và /dog gửi ảnh mèo hoặc chó ngẫu nhiên, /members liệt kê thành viên theo role hoặc kênh voice.</p>
+            <h3 data-i18n="f6.title">Videos, cats, dogs and server tools</h3>
+            <p data-i18n="f6.desc">Repost public Facebook or Instagram videos so they play inside Discord. The video only passes through memory and is never written to disk. /cat and /dog post a random cat or dog picture, and /members lists members by role or voice channel.</p>
             <div class="tag-row"><span class="chip">/repost</span><span class="chip">/cat</span><span class="chip">/dog</span><span class="chip">/members</span></div>
           </div>
         </article>
@@ -119,39 +119,39 @@
 
     <section class="container section" id="setup">
       <div class="section-head">
-        <h2 data-i18n="setup.title">Cài đặt cho admin</h2>
-        <p data-i18n="setup.sub">Bật Spam Catch cho server mới mất khoảng một phút.</p>
+        <h2 data-i18n="setup.title">Admin setup</h2>
+        <p data-i18n="setup.sub">Turning on Spam Catch in a new server takes about a minute.</p>
       </div>
       <ol class="steps">
         <li class="step">
-          <h3 data-i18n="s1.title">Mời bot</h3>
-          <p data-i18n="s1.desc">Bấm Mời bot ở trên hoặc dùng /invite. Bot chỉ xin các quyền nó dùng, không xin Administrator.</p>
+          <h3 data-i18n="s1.title">Invite the bot</h3>
+          <p data-i18n="s1.desc">Click Invite bot above or run /invite. The bot asks only for the permissions it uses, never Administrator.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s2.title">Tạo kênh và category</h3>
-          <p data-i18n="s2.desc">Tạo một kênh bẫy (ví dụ #spam-catch) và một category cho ticket, ẩn với @everyone.</p>
+          <h3 data-i18n="s2.title">Create a channel and category</h3>
+          <p data-i18n="s2.desc">Create a honeypot channel (for example #spam-catch) and a category for tickets that @everyone can’t see.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s3.title">Xếp role</h3>
-          <p data-i18n="s3.desc">Vào Cài đặt server → Vai trò, kéo role của bot lên trên role của thành viên thường.</p>
+          <h3 data-i18n="s3.title">Order the roles</h3>
+          <p data-i18n="s3.desc">In Server Settings → Roles, drag the bot’s role above your regular member roles.</p>
         </li>
         <li class="step">
-          <h3 data-i18n="s4.title">Chạy /setup</h3>
-          <p data-i18n="s4.desc">Chạy /setup spamcatch. Muốn đổi ngôn ngữ thì dùng /setup language.</p>
+          <h3 data-i18n="s4.title">Run /setup</h3>
+          <p data-i18n="s4.desc">Run /setup spamcatch. Use /setup language to change the language.</p>
         </li>
       </ol>
-      <p class="callout" data-i18n="setup.tip">Discord không cho bot timeout người có role cao bằng hoặc cao hơn role của bot, kể cả khi bot có quyền Administrator. Nếu timeout không chạy, xem lại bước 3.</p>
+      <p class="callout" data-i18n="setup.tip">Discord won’t let a bot time out anyone whose highest role is at or above the bot’s role, even if the bot has Administrator. If timeouts fail, check step 3.</p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span data-i18n="footer.note">Tác giả: dukez7.</span>
+      <span data-i18n="footer.note">Made by dukez7.</span>
       <div class="footer-links">
-        <a href="./index.html" data-i18n="nav.home">Trang chủ</a>
-        <a href="./commands.html" data-i18n="nav.commands">Lệnh</a>
-        <a href="./legal.html" data-i18n="nav.legal">Điều khoản</a>
-        <a href="./privacy.html" data-i18n="nav.privacy">Quyền riêng tư</a>
+        <a href="./index.html" data-i18n="nav.home">Home</a>
+        <a href="./commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="./legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a data-repo-link href="https://github.com/dukez7" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
