@@ -277,9 +277,37 @@ h1, h2, h3 {
 .hero-art .chip:nth-of-type(1) { left: -4%; top: 14%; transform: rotate(-8deg); }
 .hero-art .chip:nth-of-type(2) { right: 2%; bottom: 10%; transform: rotate(6deg); background: var(--peach); }
 
-/* ---------- Home: features ---------- */
+/* ---------- Home: music spotlight ---------- */
 
 .section { padding-bottom: 4.5rem; }
+
+/* Peach sheet with the listening sticker stuck half off its top-left edge. */
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  background: var(--peach);
+  margin-top: 3rem;
+}
+
+/* The art is cropped flat at the shirt, so it sits on the sheet's bottom edge and pokes out the top. */
+.spotlight-art {
+  width: 100%;
+  align-self: end;
+  margin: -6rem 0 calc(-1 * clamp(1.5rem, 4vw, 3rem));
+  filter: drop-shadow(0 -6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.spotlight h2 { font-size: var(--t-xl); }
+
+.spotlight p {
+  font-size: var(--t-md);
+  margin: 0.75rem 0 1.25rem;
+  max-width: 34rem;
+}
+
+/* ---------- Home: features ---------- */
 
 .sheet-head {
   max-width: 40rem;
@@ -307,6 +335,9 @@ h1, h2, h3 {
   padding: 1.5rem 0;
   border-top: 2px dashed var(--grey);
 }
+
+/* Odd item out spans the row so the sheet doesn't end on a gap. */
+.feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .feature-icon {
   width: 3.25rem;
@@ -576,6 +607,9 @@ main.container { padding-bottom: 4.5rem; }
   .hero { grid-template-columns: 1fr; padding-top: 1rem; }
   .hero-art { width: min(80%, 320px); grid-row: 1; }
   .features { grid-template-columns: 1fr; }
+  .spotlight { grid-template-columns: 1fr; gap: 1rem; margin-top: 0; }
+  /* Stacked: art goes below the text so its flat bottom still meets the sheet edge */
+  .spotlight-art { order: 2; width: min(70%, 280px); margin: 0 auto calc(-1 * clamp(1.5rem, 4vw, 3rem)); }
 }
 
 @media (max-width: 560px) {
