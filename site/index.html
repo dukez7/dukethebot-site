@@ -52,21 +52,18 @@
         </div>
       </div>
       <div class="hero-art">
-        <img class="mascot" src="./assets/img/logo.webp" alt="DukeTheBot" width="420" height="420">
+        <!-- Two-sided sticker: the flipper turns it over every few seconds -->
+        <div class="mascot">
+          <div class="flipper">
+            <img class="face" src="./assets/img/logo.webp" alt="DukeTheBot" width="420" height="420">
+            <img class="face back" src="./assets/img/duke-music.png" alt="" width="420" height="420">
+          </div>
+        </div>
         <span class="chip" aria-hidden="true">/play</span>
         <span class="chip" aria-hidden="true">/cat</span>
-      </div>
-    </section>
-
-    <!-- Music is the bot's main job, so it gets its own sheet with the listening sticker -->
-    <section class="container section">
-      <div class="sheet spotlight">
-        <img class="spotlight-art" src="./assets/img/duke-music.png" alt="" width="720" height="720" loading="lazy">
-        <div class="spotlight-body">
-          <h2 data-i18n="f1.title">Music</h2>
-          <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop.</p>
-          <div class="tag-row"><span class="chip">/play</span><span class="chip">/queue</span><span class="chip">/loop</span></div>
-        </div>
+        <span class="note" aria-hidden="true">♪</span>
+        <span class="note" aria-hidden="true">♫</span>
+        <span class="note" aria-hidden="true">♪</span>
       </div>
     </section>
 
@@ -77,6 +74,14 @@
           <p data-i18n="features.sub">The Privacy page lists what the bot stores and for how long.</p>
         </div>
         <div class="features">
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🎵</div>
+          <div>
+            <h3 data-i18n="f1.title">Music</h3>
+            <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop.</p>
+            <div class="tag-row"><span class="chip">/play</span><span class="chip">/queue</span><span class="chip">/loop</span></div>
+          </div>
+        </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🛡️</div>
           <div>

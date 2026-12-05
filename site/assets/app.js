@@ -168,5 +168,25 @@
     });
 
     applyTranslations();
+    stickOnScroll();
   });
+
+  // Stickers on the home page get slapped on as they scroll into view.
+  // The .js-anim class hides them first, so without JS everything stays visible.
+  function stickOnScroll() {
+    const items = document.querySelectorAll('.feature-icon, .step');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-anim');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('stuck');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.4 });
+    items.forEach((el, i) => {
+      el.style.setProperty('--delay', `${(i % 4) * 90}ms`);
+      io.observe(el);
+    });
+  }
 })();
