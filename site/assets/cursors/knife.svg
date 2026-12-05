@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Craft knife drawn horizontally, turned 45deg so the blade tip lands near (3,3), the hotspot -->
+  <defs>
+    <g id="k">
+      <path d="M-3 16 L8 12 L8 20 Z"/>
+      <rect x="8" y="11" width="4" height="10" rx="1"/>
+      <rect x="12" y="11.5" width="21" height="9" rx="4.5"/>
+    </g>
+  </defs>
+  <g transform="rotate(45 16 16)" stroke-linejoin="round">
+    <use href="#k" fill="#fff" stroke="#fff" stroke-width="5"/>
+    <path d="M-3 16 L8 12 L8 20 Z" fill="#e4e4e4" stroke="#000" stroke-width="1.8"/>
+    <rect x="8" y="11" width="4" height="10" rx="1" fill="#9a9a9a" stroke="#000" stroke-width="1.8"/>
+    <rect x="12" y="11.5" width="21" height="9" rx="4.5" fill="#d6322a" stroke="#000" stroke-width="1.8"/>
+    <path d="M15 14 H29" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+  </g>
+</svg>

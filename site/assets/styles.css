@@ -54,6 +54,12 @@ body {
 
 a { color: inherit; }
 
+/* Cursors from the cutting-mat kit: a craft knife, and a pointing hand on anything clickable.
+   The keyword after each url is the fallback if the SVG can't load. */
+html { cursor: url(./cursors/knife.svg) 3 3, auto; }
+a[href], button, label, summary { cursor: url(./cursors/hand.svg) 11 3, pointer; }
+input, textarea { cursor: text; }
+
 img { max-width: 100%; display: block; }
 
 h1, h2, h3 {
@@ -90,7 +96,6 @@ h1, h2, h3 {
   border-radius: 999px;
   box-shadow: 0 0 0 5px var(--paper), var(--lift);
   text-decoration: none;
-  cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease, rotate 160ms ease, translate 160ms ease;
 }
 
@@ -197,7 +202,6 @@ h1, h2, h3 {
   border: 2px solid var(--on-mat-muted);
   border-radius: 999px;
   padding: 0.45rem 0.75rem;
-  cursor: pointer;
 }
 
 .lang-btn:hover,
@@ -521,7 +525,6 @@ main.container { padding-bottom: 4.5rem; }
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 0.5rem 0.85rem;
-  cursor: pointer;
 }
 
 .pill:hover { background: var(--grey-light); }

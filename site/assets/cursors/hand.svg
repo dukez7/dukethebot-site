@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 -1 32 32">
+  <!-- Pointing hand: index finger on the left edge, three curled fingers, thumb out to the left.
+       viewBox starts at -1 so the white margin above the fingertip isn't clipped;
+       the fingertip lands near (11,3), the hotspot. -->
+  <defs>
+    <g id="h">
+      <rect x="8" y="2" width="6" height="17" rx="3"/>
+      <rect x="14" y="10" width="4.3" height="8" rx="2.15"/>
+      <rect x="18.3" y="10.5" width="4.3" height="8" rx="2.15"/>
+      <rect x="22.6" y="11.5" width="4.3" height="8" rx="2.15"/>
+      <rect x="8" y="14" width="19" height="14" rx="5"/>
+      <rect x="3.5" y="16" width="8" height="7" rx="3.5"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#h" fill="#fff" stroke="#fff" stroke-width="5"/>
+    <use href="#h" fill="#f6cba6" stroke="#000" stroke-width="1.8"/>
+    <!-- Hide the fist outline where the index finger joins it -->
+    <rect x="9" y="13" width="4" height="3" fill="#f6cba6"/>
+  </g>
+</svg>
