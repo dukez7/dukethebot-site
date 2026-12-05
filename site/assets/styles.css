@@ -130,7 +130,15 @@ h1, h2, h3 {
 
 /* ---------- Navbar ---------- */
 
-.navbar { padding: 1.1rem 0; }
+/* Stays at the top while scrolling; solid mat colour so content slides under it cleanly */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 1.1rem 0;
+  background-color: var(--mat);
+  box-shadow: 0 1px 0 var(--mat-line), 0 8px 16px -12px rgba(0, 0, 0, 0.5);
+}
 
 .nav-inner {
   display: flex;
