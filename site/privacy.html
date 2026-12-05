@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy · DukeTheBot</title>
+  <meta name="description" content="Privacy Policy for the DukeTheBot Discord bot: what it reads, stores and shares.">
+  <meta name="theme-color" content="#2f6b4f">
+  <link rel="icon" type="image/webp" href="./assets/logo-96.webp">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./assets/i18n.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo-96.webp" alt="" width="48" height="48">
+        <span>DukeTheBot</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="./index.html" data-i18n="nav.home">Home</a>
+        <a href="./commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="./legal.html" data-i18n="nav.legal">Terms</a>
+        <a class="active" href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Invite bot</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1 data-i18n="pp.title">Privacy Policy</h1>
+      <p data-i18n="pp.updated">Effective December 6, 2026. Covers the DukeTheBot bot and this website.</p>
+    </section>
+
+    <section class="sheet legal-card">
+      <h3 data-i18n="pp.s1Title">1. Scope</h3>
+      <p data-i18n="pp.s1Body">DukeTheBot is a Discord bot written by dukez7. This page explains what the bot reads, what it stores and for how long, what it sends to other services, and how to ask for data to be deleted. This website sets no cookies and has no tracking; it only remembers your language choice in your browser.</p>
+
+      <h3 data-i18n="pp.s2Title">2. What the bot reads</h3>
+      <ul>
+        <li data-i18n="pp.s2L1">Server messages: the bot uses Discord’s Message Content permission to read new messages and detect spam. It keeps each person’s last few messages in memory for about 30 seconds to spot repeats and floods, then drops them. These messages are never written to disk.</li>
+        <li data-i18n="pp.s2L2">Commands you run: the bot reads what you type into a command (a song name, a Riot ID, a video link, an image) to carry it out.</li>
+      </ul>
+
+      <h3 data-i18n="pp.s3Title">3. What the bot stores</h3>
+      <ul>
+        <li data-i18n="pp.s3L1">Server settings (data/guilds.json): server ID, language, honeypot channel ID, admin role, ticket category, log channel, warning message ID, timeout length and anti-spam limits.</li>
+        <li data-i18n="pp.s3L2">Giveaways (data/giveaways.json, data/giveaway-history.json): running giveaways with entrant IDs, and a draw history with the prize, time, host ID, entrant IDs, and the winners’ IDs and names at draw time. History is deleted after 30 days.</li>
+        <li data-i18n="pp.s3L3">Logs (logs/): moderation actions, admin commands and errors, with Discord usernames and IDs. When someone posts in the honeypot channel, the text of that message is logged too. Logs are deleted after 30 days.</li>
+        <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
+      </ul>
+
+      <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
+      <p data-i18n="pp.s4Body">Images sent to /removebg are processed in memory on the bot’s own server. /repost videos are downloaded into memory and then uploaded to Discord. Neither is written to disk or sent to another AI service.</p>
+
+      <h3 data-i18n="pp.s5Title">5. Outside services</h3>
+      <ul>
+        <li data-i18n="pp.s5L1">Music: the song name or link you enter is used to search YouTube, SoundCloud and Spotify.</li>
+        <li data-i18n="pp.s5L2">/valorant: the Riot ID you enter is sent to the HenrikDev API. Rank icons, player cards and the agent list come from valorant-api.com.</li>
+        <li data-i18n="pp.s5L3">/repost: the link you enter is opened with yt-dlp to download the video from Facebook or Instagram.</li>
+        <li data-i18n="pp.s5L4">/cat and /dog: the bot fetches a random picture from TheCatAPI (thecatapi.com) or TheDogAPI (thedogapi.com). The request contains nothing about you.</li>
+      </ul>
+
+      <h3 data-i18n="pp.s6Title">6. Sharing</h3>
+      <p data-i18n="pp.s6Body">The bot doesn’t sell, rent or trade your data. Data goes only to Discord and the services in section 5, and only when needed to run a command you invoked.</p>
+
+      <h3 data-i18n="pp.s7Title">7. Deleting data</h3>
+      <ul>
+        <li data-i18n="pp.s7L1">Logs and giveaway history delete themselves after 30 days.</li>
+        <li data-i18n="pp.s7L2">Admins can turn off Spam Catch with /setup disable, or remove the bot from the server.</li>
+        <li data-i18n="pp.s7L3">To have server settings or logs deleted sooner, email contact@dukethebot.xyz.</li>
+      </ul>
+
+      <h3 data-i18n="pp.s8Title">8. Contact and changes</h3>
+      <p data-i18n="pp.s8Body">Send questions about this policy to contact@dukethebot.xyz. When the policy changes, the effective date at the top of this page changes with it.</p>
+      <p><a href="mailto:contact@dukethebot.xyz">contact@dukethebot.xyz</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Made by dukez7.</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav.home">Home</a>
+        <a href="./commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="./legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a data-repo-link href="https://github.com/dukez7" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
