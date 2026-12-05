@@ -5,7 +5,7 @@ window.DUKE_I18N = {
     'nav.legal': 'Điều khoản',
     'nav.privacy': 'Quyền riêng tư',
     'nav.invite': 'Mời bot',
-    'hero.title': 'Bot Discord cho nhạc, chống spam và vài thứ vui vui',
+    'hero.title': 'Bot Discord phát nhạc, chống spam và vài thứ vui vui',
     'hero.subtitle':
       'DukeTheBot phát nhạc trong kênh voice, bắt tài khoản spam bằng một kênh bẫy rồi cho họ khiếu nại qua DM, và tách nền ảnh ngay trên máy chủ của bot để làm emoji hoặc sticker. Ngoài ra còn có tra cứu Valorant, giveaway và ảnh chó mèo.',
     'hero.ctaInvite': 'Mời bot vào server',
