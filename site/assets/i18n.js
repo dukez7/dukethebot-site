@@ -203,6 +203,7 @@ window.DUKE_COMMANDS = [
   { name: '/setup spamcatch', cat: 'moderation', perm: 'manageGuild', vi: 'Bật và cấu hình Spam Catch: kênh bẫy, role admin, category ticket, kênh log.', en: 'Turn on and configure Spam Catch: honeypot channel, admin role, ticket category, log channel.' },
   { name: '/setup antispam', cat: 'moderation', perm: 'manageGuild', vi: 'Bật, tắt và chỉnh chống spam theo tốc độ gửi hoặc tin lặp.', en: 'Turn rate-based and duplicate-message anti-spam on or off and tune it.' },
   { name: '/setup language', cat: 'moderation', perm: 'manageGuild', vi: 'Đổi ngôn ngữ của bot trong server (Tiếng Việt hoặc English).', en: 'Change the bot’s language in this server (Vietnamese or English).' },
+  { name: '/setup updates', cat: 'moderation', perm: 'manageGuild', vi: 'Bật hoặc tắt thông báo tính năng mới của bot vào một kênh bạn chọn.', en: 'Turn on or off announcements of new bot features in a channel you pick.' },
   { name: '/setup view', cat: 'moderation', perm: 'manageGuild', vi: 'Xem cấu hình hiện tại của server.', en: 'Show the server’s current settings.' },
   { name: '/setup disable', cat: 'moderation', perm: 'manageGuild', vi: 'Tắt Spam Catch và gỡ bảng cảnh báo khỏi kênh bẫy.', en: 'Turn off Spam Catch and remove the warning panel from the honeypot channel.' },
   { name: '/timeout <user> <minutes>', cat: 'moderation', perm: 'moderate', vi: 'Timeout một thành viên, tối đa 28 ngày (40320 phút).', en: 'Time out a member for up to 28 days (40320 minutes).' },
