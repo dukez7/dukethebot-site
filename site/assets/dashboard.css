@@ -115,3 +115,4 @@ input[type=radio], input[type=checkbox]:not(.switch input) { accent-color: var(-
 @media (max-width: 1240px) { #who-name { display: none; } }
 /* styles.css gives every input the text cursor; switches, radios and selects are clicked, not typed in */
 input[type=checkbox], input[type=radio], select { cursor: url(./cursors/hand.svg) 11 3, pointer; }
+.msg p strong { display: inline; margin: 0; }

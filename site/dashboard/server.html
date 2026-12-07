@@ -69,6 +69,7 @@
             <div class="field"><label for="sc-timeout" data-i18n="dash.sc.timeout">Timeout length (minutes)</label><input id="sc-timeout" type="number" min="1" max="40320" inputmode="numeric"><small data-i18n="dash.sc.timeoutHint">Up to 40320 minutes (28 days).</small></div>
             </div>
           </div>
+          <div class="msg warn" id="sc-health" role="status" hidden></div>
           <div class="msg err" id="sc-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
           <div class="msg warn" id="sc-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
           <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="sc-save" data-i18n="dash.sc.save">Save Spam Catch</button><span class="saved" id="sc-saved" role="status"></span></div>
@@ -97,6 +98,7 @@
             </div>
             <div class="preview" aria-live="polite"><p class="cap" data-i18n="dash.member.preview">Preview, with you as the member</p><span class="ping" id="welcome-ping" hidden></span><div class="embed" style="margin-top:.5rem"><div><b id="welcome-ptitle"></b><span id="welcome-pdesc"></span></div><img class="thumb" id="welcome-pthumb" alt=""></div></div>
           </div>
+          <div class="msg warn" id="welcome-health" role="status" hidden></div>
           <div class="msg err" id="welcome-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
           <div class="msg warn" id="welcome-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
           <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="welcome-save" data-i18n="dash.wl.save">Save welcome message</button><span class="saved" id="welcome-saved" role="status"></span><button class="btn btn-secondary btn-sm" type="button" id="welcome-test" data-i18n="dash.member.test">Send a test</button></div>
@@ -111,6 +113,7 @@
             </div>
             <div class="preview" aria-live="polite"><p class="cap" data-i18n="dash.member.preview">Preview, with you as the member</p><span class="ping" id="goodbye-ping" hidden></span><div class="embed" style="margin-top:.5rem"><div><b id="goodbye-ptitle"></b><span id="goodbye-pdesc"></span></div><img class="thumb" id="goodbye-pthumb" alt=""></div></div>
           </div>
+          <div class="msg warn" id="goodbye-health" role="status" hidden></div>
           <div class="msg err" id="goodbye-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
           <div class="msg warn" id="goodbye-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
           <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="goodbye-save" data-i18n="dash.gb.save">Save goodbye message</button><span class="saved" id="goodbye-saved" role="status"></span><button class="btn btn-secondary btn-sm" type="button" id="goodbye-test" data-i18n="dash.member.test">Send a test</button></div>
@@ -123,6 +126,7 @@
             <div class="field"><label for="up-channel" data-i18n="dash.up.channel">Channel</label><select id="up-channel"></select></div>
             </div>
           </div>
+          <div class="msg warn" id="up-health" role="status" hidden></div>
           <div class="msg err" id="up-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
           <div class="msg warn" id="up-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
           <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="up-save" data-i18n="dash.up.save">Save bot updates</button><span class="saved" id="up-saved" role="status"></span></div>

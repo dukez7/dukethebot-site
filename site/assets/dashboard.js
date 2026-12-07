@@ -166,8 +166,13 @@
     const list = data.channels.filter((c) => types.includes(c.type));
     const ordered = markNoPost ? [...list.filter((c) => c.botCanSend), ...list.filter((c) => !c.botCanSend)] : list;
     for (const c of ordered) {
-      const o = option(c.id, c.type === CATEGORY ? c.name : `#${c.name}${markNoPost && !c.botCanSend ? ` ${T('dash.noPost')}` : ''}`);
-      sel.appendChild(o);
+      // Discord hides the real name of channels the bot can't view
+      const label = c.botCanView === false
+        ? T('dash.hiddenChannel')
+        : c.type === CATEGORY
+          ? c.name
+          : `#${c.name}${markNoPost && !c.botCanSend ? ` ${T('dash.noPost')}` : ''}`;
+      sel.appendChild(option(c.id, label));
     }
     sel.value = selected && list.some((c) => c.id === selected) ? selected : '';
   }
@@ -190,6 +195,30 @@
     const c = data.config;
     const on = { sc: c.enabled, as: c.antispam.enabled, welcome: !!c.welcome.channelId, goodbye: !!c.goodbye.channelId, up: !!c.updatesChannelId };
     for (const [id, v] of Object.entries(on)) $(`${id}-dot`).classList.toggle('on', v);
+  }
+
+  /** Warns under each turned-on section whose saved channel was deleted or lost the bot's permissions since it was set up. */
+  function health() {
+    const c = data.config;
+    const checks = {
+      sc: c.enabled ? [['dash.sc.channel', c.honeypotChannelId], ['dash.sc.log', c.logChannelId]] : [],
+      welcome: [['dash.member.channel', c.welcome.channelId]],
+      goodbye: [['dash.member.channel', c.goodbye.channelId]],
+      up: [['dash.up.channel', c.updatesChannelId]],
+    };
+    for (const [id, channelIds] of Object.entries(checks)) {
+      const box = $(`${id}-health`);
+      box.textContent = '';
+      for (const [labelKey, chId] of channelIds.filter(([, chId]) => chId)) {
+        const ch = data.channels.find((x) => x.id === chId);
+        if (ch && ch.botCanSend) continue;
+        // Which field it is, and the name when Discord lets the bot see it
+        const p = document.createElement('p');
+        p.append(tEl('strong', labelKey), ch && ch.botCanView !== false ? ` (#${ch.name}): ` : ': ', tEl('span', ch ? 'dash.warn.cantPost' : 'dash.warn.gone'));
+        box.appendChild(p);
+      }
+      box.hidden = !box.childElementCount;
+    }
   }
 
   function render() {
@@ -219,6 +248,7 @@
     setSwitch('up', !!c.updatesChannelId);
     document.querySelectorAll('input[name="lg"]').forEach((r) => (r.checked = r.value === c.language));
     dots();
+    health();
   }
 
   /** Rebuilds channel option labels in the new language, keeping what is picked but not saved yet. */
@@ -260,6 +290,7 @@
         if (res.ok && res.config) {
           data.config = res.config;
           dots();
+          health();
         }
         report(id, res);
         if (id === 'welcome' || id === 'goodbye') $(`${id}-test`).hidden = !data.config[id].channelId;
