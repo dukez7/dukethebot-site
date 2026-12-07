@@ -196,6 +196,7 @@ h1, h2, h3 {
 
 .lang-btn,
 .menu-toggle {
+  white-space: nowrap;
   font: 600 var(--t-sm) / 1 var(--body);
   color: var(--on-mat);
   background: transparent;
@@ -639,7 +640,8 @@ main.container { padding-bottom: 4.5rem; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
 }
 
-@media (max-width: 860px) {
+/* Five nav links plus the actions need about 1060px before they collide */
+@media (max-width: 1060px) {
   .nav-inner { flex-wrap: wrap; }
   .menu-toggle { display: inline-block; }
   .nav-actions { margin-left: auto; }
@@ -652,7 +654,9 @@ main.container { padding-bottom: 4.5rem; }
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 0.6rem 0.8rem; }
+}
 
+@media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 1rem; }
   .hero-art { width: min(80%, 320px); grid-row: 1; }
   .features { grid-template-columns: 1fr; }

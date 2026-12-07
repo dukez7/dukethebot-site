@@ -74,7 +74,13 @@
     }
 
     renderCommands();
+    // The dashboard re-renders its own dynamic text on this
+    document.dispatchEvent(new CustomEvent('duke:lang', { detail: currentLang }));
   }
+
+  // Shared with dashboard.js
+  window.DUKE_T = t;
+  window.DUKE_LANG = () => currentLang;
 
   let activeFilter = 'all';
 

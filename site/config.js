@@ -4,4 +4,6 @@ window.DUKE_SITE_CONFIG = {
   clientId: '1395262440731709582',
   permissions: '2261696763784276',
   repoUrl: 'https://github.com/dukez7',
+  // Dashboard backend (runs inside the bot on the VPS)
+  dashboardApi: 'https://dash.dukethebot.xyz',
 };

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · DukeTheBot</title>
+  <meta name="description" content="Log in with Discord and change DukeTheBot's settings for the servers you manage.">
+  <meta name="theme-color" content="#2f6b4f">
+  <link rel="icon" type="image/webp" href="../assets/img/logo-96.webp">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/dashboard.css">
+  <script src="../config.js" defer></script>
+  <script src="../assets/i18n.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo-96.webp" alt="" width="48" height="48">
+        <span>DukeTheBot</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="../commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="../legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a class="active" href="./" data-i18n="nav.dashboard">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <span class="who" id="who" hidden><img id="who-avatar" alt="" width="32" height="32"><span id="who-name"></span></span>
+        <button class="linklike" id="logout" type="button" data-i18n="dash.logout" hidden>Log out</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <p class="lead state" id="state" role="alert" hidden></p>
+    <div class="settings" id="settings" hidden>
+      <aside class="side">
+        <div class="stk" id="g-icon"></div>
+        <h1 id="g-name"></h1>
+        <a class="back" href="./" data-i18n="dash.back">Back to servers</a>
+        <ul class="toc">
+          <li><a href="#sc"><span data-i18n="dash.sc.title">Spam Catch</span><span class="dot" id="sc-dot"></span></a></li>
+          <li><a href="#as"><span data-i18n="dash.as.title">Spam filter</span><span class="dot" id="as-dot"></span></a></li>
+          <li><a href="#welcome"><span data-i18n="dash.wl.title">Welcome message</span><span class="dot" id="welcome-dot"></span></a></li>
+          <li><a href="#goodbye"><span data-i18n="dash.gb.title">Goodbye message</span><span class="dot" id="goodbye-dot"></span></a></li>
+          <li><a href="#up"><span data-i18n="dash.up.title">Bot updates</span><span class="dot" id="up-dot"></span></a></li>
+          <li><a href="#lg"><span data-i18n="dash.lg.title">Bot language</span></a></li>
+        </ul>
+      </aside>
+      <div class="sheet">
+        <section id="sc" aria-labelledby="sc-h">
+          <div class="sec-head"><h2 id="sc-h" data-i18n="dash.sc.title">Spam Catch</h2><label class="switch"><input type="checkbox" id="sc-on"> <span data-i18n="dash.off">Off</span></label></div>
+          <p class="sec-desc" data-i18n="dash.sc.desc">Anyone who posts in the honeypot channel is timed out and gets a DM to appeal. Appeals open as private tickets for your admins.</p>
+          <div class="field-hide" id="sc-body">
+            <div class="fields">
+            <div class="field"><label for="sc-channel" data-i18n="dash.sc.channel">Honeypot channel</label><select id="sc-channel"></select></div>
+            <div class="field"><label for="sc-role" data-i18n="dash.sc.role">Admin role</label><select id="sc-role"></select><small data-i18n="dash.sc.roleHint">Sees tickets and can lift timeouts.</small></div>
+            <div class="field"><label for="sc-category" data-i18n="dash.sc.category">Ticket category</label><select id="sc-category"></select></div>
+            <div class="field"><label for="sc-log" data-i18n="dash.sc.log">Log channel</label><select id="sc-log"></select><small data-i18n="dash.sc.logHint">Optional.</small></div>
+            <div class="field"><label for="sc-timeout" data-i18n="dash.sc.timeout">Timeout length (minutes)</label><input id="sc-timeout" type="number" min="1" max="40320" inputmode="numeric"><small data-i18n="dash.sc.timeoutHint">Up to 40320 minutes (28 days).</small></div>
+            </div>
+          </div>
+          <div class="msg err" id="sc-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="sc-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="sc-save" data-i18n="dash.sc.save">Save Spam Catch</button><span class="saved" id="sc-saved" role="status"></span></div>
+        </section>
+        <section id="as" aria-labelledby="as-h">
+          <div class="sec-head"><h2 id="as-h" data-i18n="dash.as.title">Spam filter</h2><label class="switch"><input type="checkbox" id="as-on"> <span data-i18n="dash.off">Off</span></label></div>
+          <p class="sec-desc" data-i18n="dash.as.desc">Times out members who send too many messages too fast, or the same message over and over, in any channel.</p>
+          <div class="field-hide" id="as-body">
+            <div class="fields">
+            <div class="field"><label for="as-max" data-i18n="dash.as.max">Messages allowed</label><input id="as-max" type="number" min="2" max="50" inputmode="numeric"><small data-i18n="dash.as.maxHint">2 to 50.</small></div>
+            <div class="field"><label for="as-interval" data-i18n="dash.as.interval">Within (seconds)</label><input id="as-interval" type="number" min="1" max="60" inputmode="numeric"><small data-i18n="dash.as.intervalHint">1 to 60.</small></div>
+            <div class="field"><label for="as-dup" data-i18n="dash.as.dup">Same message, max repeats</label><input id="as-dup" type="number" min="2" max="20" inputmode="numeric"><small data-i18n="dash.as.dupHint">2 to 20.</small></div>
+            </div>
+          </div>
+          <div class="msg err" id="as-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="as-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="as-save" data-i18n="dash.as.save">Save spam filter</button><span class="saved" id="as-saved" role="status"></span></div>
+        </section>
+        <section id="welcome" aria-labelledby="welcome-h">
+          <div class="sec-head"><h2 id="welcome-h" data-i18n="dash.wl.title">Welcome message</h2><label class="switch"><input type="checkbox" id="welcome-on"> <span data-i18n="dash.off">Off</span></label></div>
+          <p class="sec-desc" data-i18n="dash.wl.desc">Posted when someone joins. The new member gets a ping.</p>
+          <div class="field-hide" id="welcome-body">
+            <div class="fields">
+            <div class="field"><label for="welcome-channel" data-i18n="dash.member.channel">Channel</label><select id="welcome-channel"></select></div>
+            <div class="field wide"><label for="welcome-message" data-i18n="dash.member.message">Message</label><textarea id="welcome-message" maxlength="1000"></textarea><small data-i18n="dash.member.hint">Use {user} {name} {server} {count}. Leave it empty for the default message.</small></div>
+            </div>
+            <div class="preview" aria-live="polite"><p class="cap" data-i18n="dash.member.preview">Preview, with you as the member</p><span class="ping" id="welcome-ping" hidden></span><div class="embed" style="margin-top:.5rem"><div><b id="welcome-ptitle"></b><span id="welcome-pdesc"></span></div><img class="thumb" id="welcome-pthumb" alt=""></div></div>
+          </div>
+          <div class="msg err" id="welcome-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="welcome-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="welcome-save" data-i18n="dash.wl.save">Save welcome message</button><span class="saved" id="welcome-saved" role="status"></span><button class="btn btn-secondary btn-sm" type="button" id="welcome-test" data-i18n="dash.member.test">Send a test</button></div>
+        </section>
+        <section id="goodbye" aria-labelledby="goodbye-h">
+          <div class="sec-head"><h2 id="goodbye-h" data-i18n="dash.gb.title">Goodbye message</h2><label class="switch"><input type="checkbox" id="goodbye-on"> <span data-i18n="dash.off">Off</span></label></div>
+          <p class="sec-desc" data-i18n="dash.gb.desc">Posted when someone leaves.</p>
+          <div class="field-hide" id="goodbye-body">
+            <div class="fields">
+            <div class="field"><label for="goodbye-channel" data-i18n="dash.member.channel">Channel</label><select id="goodbye-channel"></select></div>
+            <div class="field wide"><label for="goodbye-message" data-i18n="dash.member.message">Message</label><textarea id="goodbye-message" maxlength="1000"></textarea><small data-i18n="dash.member.hint">Use {user} {name} {server} {count}. Leave it empty for the default message.</small></div>
+            </div>
+            <div class="preview" aria-live="polite"><p class="cap" data-i18n="dash.member.preview">Preview, with you as the member</p><span class="ping" id="goodbye-ping" hidden></span><div class="embed" style="margin-top:.5rem"><div><b id="goodbye-ptitle"></b><span id="goodbye-pdesc"></span></div><img class="thumb" id="goodbye-pthumb" alt=""></div></div>
+          </div>
+          <div class="msg err" id="goodbye-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="goodbye-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="goodbye-save" data-i18n="dash.gb.save">Save goodbye message</button><span class="saved" id="goodbye-saved" role="status"></span><button class="btn btn-secondary btn-sm" type="button" id="goodbye-test" data-i18n="dash.member.test">Send a test</button></div>
+        </section>
+        <section id="up" aria-labelledby="up-h">
+          <div class="sec-head"><h2 id="up-h" data-i18n="dash.up.title">Bot updates</h2><label class="switch"><input type="checkbox" id="up-on"> <span data-i18n="dash.off">Off</span></label></div>
+          <p class="sec-desc" data-i18n="dash.up.desc">Posts a short note in a channel when DukeTheBot gets new features.</p>
+          <div class="field-hide" id="up-body">
+            <div class="fields">
+            <div class="field"><label for="up-channel" data-i18n="dash.up.channel">Channel</label><select id="up-channel"></select></div>
+            </div>
+          </div>
+          <div class="msg err" id="up-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="up-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="up-save" data-i18n="dash.up.save">Save bot updates</button><span class="saved" id="up-saved" role="status"></span></div>
+        </section>
+        <section id="lg" aria-labelledby="lg-h">
+          <div class="sec-head"><h2 id="lg-h" data-i18n="dash.lg.title">Bot language</h2></div>
+          <p class="sec-desc" data-i18n="dash.lg.desc">The language the bot uses in this server. Slash command names follow each member's Discord language.</p>
+          <div class="field-hide" id="lg-body">
+            <div class="radio" role="radiogroup"><label><input type="radio" name="lg" value="vi"> Tiếng Việt</label><label><input type="radio" name="lg" value="en"> English</label></div>
+          </div>
+          <div class="msg err" id="lg-err" role="alert" hidden><strong data-i18n="dash.notSaved">Not saved</strong></div>
+          <div class="msg warn" id="lg-warn" hidden><strong data-i18n="dash.notes">Worth knowing</strong></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="lg-save" data-i18n="dash.lg.save">Save language</button><span class="saved" id="lg-saved" role="status"></span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Made by dukez7.</span>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="../commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="../legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="./" data-i18n="nav.dashboard">Dashboard</a>
+        <a data-repo-link href="https://github.com/dukez7" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · DukeTheBot</title>
+  <meta name="description" content="Log in with Discord and change DukeTheBot's settings for the servers you manage.">
+  <meta name="theme-color" content="#2f6b4f">
+  <link rel="icon" type="image/webp" href="../assets/img/logo-96.webp">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/dashboard.css">
+  <script src="../config.js" defer></script>
+  <script src="../assets/i18n.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/logo-96.webp" alt="" width="48" height="48">
+        <span>DukeTheBot</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="../commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="../legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a class="active" href="./" data-i18n="nav.dashboard">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <span class="who" id="who" hidden><img id="who-avatar" alt="" width="32" height="32"><span id="who-name"></span></span>
+        <button class="linklike" id="logout" type="button" data-i18n="dash.logout" hidden>Log out</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="landing" id="landing" hidden>
+      <div>
+        <h1 data-i18n="dash.login.title">Set up DukeTheBot from your browser</h1>
+        <p class="lead" data-i18n="dash.login.body">Log in with Discord, pick a server you manage, and change Spam Catch, welcome messages and the rest. Changes apply right away, the same as running /setup.</p>
+        <p class="msg err" id="login-error" role="alert" hidden data-i18n="dash.login.error">Logging in with Discord didn't work. Try again.</p>
+        <p style="margin-top:2rem"><a class="btn btn-discord" data-login href="#" data-i18n="dash.login.button">Log in with Discord</a></p>
+        <p class="fine"><span data-i18n="dash.login.fine">The bot only reads your name, avatar and server list.</span> <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a></p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="stk" style="left:20px;top:30px;rotate:-8deg">GV</div>
+        <div class="stk" style="left:190px;top:0;width:150px;height:150px;rotate:6deg"><img src="../assets/img/logo.webp" alt=""></div>
+        <div class="stk" style="left:110px;top:200px;rotate:3deg;background:#cfe3ff">LT</div>
+      </div>
+    </section>
+
+    <section id="servers" hidden>
+      <h1 style="font-size:var(--t-xl)" data-i18n="dash.servers.title">Your servers</h1>
+      <p class="lead" data-i18n="dash.servers.sub">Servers where you have Manage Server. Pick one to change its settings.</p>
+      <p class="lead" id="servers-empty" hidden data-i18n="dash.servers.empty">You don't manage any servers yet. Servers where you have Manage Server show up here.</p>
+      <div class="servers" id="server-list"></div>
+      <p class="lead" style="margin-top:3rem;font-size:var(--t-sm)"><span data-i18n="dash.servers.refresh">Joined a server just now and don't see it?</span> <a data-login href="#" data-i18n="dash.servers.relogin">Log in again</a></p>
+    </section>
+
+    <p class="lead state" id="state" role="alert" hidden></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Made by dukez7.</span>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="nav.home">Home</a>
+        <a href="../commands.html" data-i18n="nav.commands">Commands</a>
+        <a href="../legal.html" data-i18n="nav.legal">Terms</a>
+        <a href="../privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="./" data-i18n="nav.dashboard">Dashboard</a>
+        <a data-repo-link href="https://github.com/dukez7" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
