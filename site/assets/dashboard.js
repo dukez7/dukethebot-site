@@ -330,9 +330,15 @@
       const picked = document.querySelector('input[name="lg"]:checked');
       const res = await api(`${base}/language`, 'PUT', { language: picked ? picked.value : null });
       if (res.ok) {
-        // Default welcome/goodbye texts follow the bot language
-        data = await api(base);
-        render();
+        // Default welcome/goodbye texts follow the bot language; only those change, so unsaved edits elsewhere stay
+        const fresh = await api(base).catch(() => null);
+        if (fresh) {
+          data.defaults = fresh.defaults;
+          for (const kind of ['welcome', 'goodbye']) {
+            $(`${kind}-message`).placeholder = data.defaults[kind];
+            $(`${kind}-message`).dispatchEvent(new Event('input'));
+          }
+        }
       }
       return res;
     });
