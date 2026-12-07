@@ -69,7 +69,7 @@ window.DUKE_I18N = {
     'pp.title': 'Chính sách quyền riêng tư',
     'pp.updated': 'Có hiệu lực từ 07/12/2026. Áp dụng cho bot DukeTheBot và trang web này.',
     'pp.s1Title': '1. Phạm vi',
-    'pp.s1Body': 'DukeTheBot là bot Discord do dukez7 viết. Trang này nói bot đọc gì, lưu gì, lưu bao lâu, gửi gì cho dịch vụ khác, và cách yêu cầu xoá dữ liệu. Trang web này không theo dõi người xem. Nó nhớ ngôn ngữ bạn chọn trong trình duyệt, và nếu bạn đăng nhập dashboard thì một cookie đăng nhập giữ cho bạn không bị đăng xuất.',
+    'pp.s1Body': 'DukeTheBot là bot Discord được tạo và phát triển bởi dukez7. Trang này khai báo thông tin bot đọc gì, lưu gì, lưu bao lâu, gửi gì cho dịch vụ khác, và cách yêu cầu xoá dữ liệu. Trang web này không theo dõi người xem. Nó nhớ ngôn ngữ bạn chọn trong trình duyệt, và nếu bạn đăng nhập dashboard thì một cookie đăng nhập giữ cho bạn không bị đăng xuất.',
     'pp.s2Title': '2. Những gì bot đọc',
     'pp.s2L1': 'Tin nhắn trong server: bot dùng quyền Message Content của Discord để đọc tin nhắn mới và phát hiện spam. Vài tin gần nhất của mỗi người được giữ trong bộ nhớ khoảng 30 giây để nhận ra tin lặp hoặc gửi dồn, rồi bị bỏ. Những tin này không được ghi ra ổ đĩa.',
     'pp.s2L2': 'Lệnh bạn gọi: bot đọc những gì bạn nhập vào lệnh (tên bài hát, Riot ID, link video, ảnh) để chạy lệnh đó.',
