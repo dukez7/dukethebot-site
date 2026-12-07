@@ -60,6 +60,7 @@
         <li data-i18n="pp.s3L3">Logs (logs/): moderation actions, admin commands and errors, with Discord usernames and IDs. When someone posts in the honeypot channel, the text of that message is logged too. Logs are deleted after 30 days.</li>
         <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
         <li data-i18n="pp.s3L5">Reaction roles (data/reactionroles.json): message, channel, emoji and role IDs, plus the title and text of embeds made with /reactionrole create. Embed images stay on Discord. The bot doesn’t keep track of who reacted.</li>
+        <li data-i18n="pp.s3L6">Music that is playing (data/music-resume.json): voice and text channel IDs, titles and links of the queued tracks, who asked for each track (Discord ID, name and avatar), volume, loop mode and position, so the bot can resume after a restart. It is deleted when the music stops, or when the bot comes back more than 10 minutes later.</li>
       </ul>
 
       <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
