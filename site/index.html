@@ -39,8 +39,8 @@
   <main>
     <section class="container hero">
       <div>
-        <h1 data-i18n="hero.title">A Discord bot for music, spam control and a few fun extras</h1>
-        <p data-i18n="hero.subtitle">DukeTheBot plays music in voice channels, catches spam accounts with a honeypot channel and lets them appeal by DM, and removes image backgrounds on its own server so you can turn them into emojis or stickers. It also does Valorant lookups, giveaways and cat and dog pictures.</p>
+        <h1 data-i18n="hero.title">A Discord bot for music, moderation and handy extras</h1>
+        <p data-i18n="hero.subtitle">DukeTheBot plays music in voice channels, catches spam accounts with a honeypot channel and lets them appeal by DM, and helps run the server with welcome messages, reaction roles and member lists. It also removes image backgrounds for emojis and stickers, reposts videos, and has giveaways, Valorant lookups and cat and dog pictures.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-invite-link href="#" data-i18n="hero.ctaInvite">Add to your server</a>
           <a class="btn btn-secondary" href="./commands.html" data-i18n="hero.ctaCommands">See all commands</a>
@@ -78,7 +78,7 @@
           <div class="feature-icon" aria-hidden="true">🎵</div>
           <div>
             <h3 data-i18n="f1.title">Music</h3>
-            <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop.</p>
+            <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop. If the bot restarts for an update, it comes back a few seconds later and continues the song where it stopped.</p>
             <div class="tag-row"><span class="chip">/play</span><span class="chip">/queue</span><span class="chip">/loop</span></div>
           </div>
         </article>
@@ -99,27 +99,27 @@
           </div>
         </article>
         <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🎯</div>
+          <div class="feature-icon" aria-hidden="true">👥</div>
           <div>
-            <h3 data-i18n="f4.title">Valorant lookup</h3>
-            <p data-i18n="f4.desc">Makes a stat card with current and peak rank, headshot rate, ADR, KDA and win rate by role, based on the last 10 ranked matches.</p>
-            <div class="tag-row"><span class="chip">/valorant</span></div>
+            <h3 data-i18n="f4.title">Server and member tools</h3>
+            <p data-i18n="f4.desc">Greet new members and post when someone leaves, each in a channel you choose, with your own text. /reactionrole posts an embed where members react to get roles. /timeout, /untimeout and /clear cover quick moderation, /members lists members by role or voice channel, and /setup updates posts the bot’s new features in a channel.</p>
+            <div class="tag-row"><span class="chip">/setup welcome</span><span class="chip">/reactionrole</span><span class="chip">/members</span><span class="chip">/timeout</span></div>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">🧰</div>
+          <div>
+            <h3 data-i18n="f5.title">Utilities</h3>
+            <p data-i18n="f5.desc">/repost reposts public Facebook, Instagram or TikTok videos so they play inside Discord. The video only passes through memory and is never written to disk. /valorant makes a stat card from the last 10 ranked matches, /vietqr makes a bank transfer QR code, and /exchange shows Vietcombank rates for USD, JPY, KRW and CNY.</p>
+            <div class="tag-row"><span class="chip">/repost</span><span class="chip">/valorant</span><span class="chip">/vietqr</span><span class="chip">/exchange</span></div>
           </div>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">🎉</div>
           <div>
-            <h3 data-i18n="f5.title">Giveaways and voice wheel</h3>
-            <p data-i18n="f5.desc">Giveaways have a join button and a countdown, and keep running after the bot restarts. /giveaway voice picks someone in a voice channel at random and posts a spinning wheel GIF.</p>
-            <div class="tag-row"><span class="chip">/giveaway start</span><span class="chip">/giveaway voice</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🐱</div>
-          <div>
-            <h3 data-i18n="f6.title">Videos, cats, dogs and server tools</h3>
-            <p data-i18n="f6.desc">Repost public Facebook, Instagram or TikTok videos so they play inside Discord. The video only passes through memory and is never written to disk. /cat and /dog post a random cat or dog picture, /members lists members by role or voice channel, /exchange shows Vietcombank rates for USD, JPY, KRW and CNY, and /vietqr makes a bank transfer QR code. /reactionrole posts an embed where members react to get roles, and /setup updates announces new bot features in a channel you pick.</p>
-            <div class="tag-row"><span class="chip">/repost</span><span class="chip">/cat</span><span class="chip">/dog</span><span class="chip">/members</span></div>
+            <h3 data-i18n="f6.title">Fun</h3>
+            <p data-i18n="f6.desc">Giveaways have a join button and a countdown, and keep running after the bot restarts. /giveaway voice spins a wheel GIF to pick someone in a voice channel. /cat and /dog post a random picture, and /game links to the browser games.</p>
+            <div class="tag-row"><span class="chip">/giveaway</span><span class="chip">/cat</span><span class="chip">/dog</span><span class="chip">/game</span></div>
           </div>
         </article>
         </div>
@@ -146,7 +146,7 @@
         </li>
         <li class="step">
           <h3 data-i18n="s4.title">Run /setup</h3>
-          <p data-i18n="s4.desc">Run /setup spamcatch. Use /setup language to change the language.</p>
+          <p data-i18n="s4.desc">Run /setup spamcatch. Other /setup commands change the language, turn on welcome and goodbye messages, and pick a channel for update announcements.</p>
         </li>
       </ol>
       <p class="callout" data-i18n="setup.tip">Discord won’t let a bot time out anyone whose highest role is at or above the bot’s role, even if the bot has Administrator. If timeouts fail, check step 3.</p>
