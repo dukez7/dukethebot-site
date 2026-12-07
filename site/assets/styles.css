@@ -193,6 +193,9 @@ h1, h2, h3 {
   align-items: center;
   gap: 0.9rem;
   margin-left: auto; /* links stay pinned to the brand, so differing actions per page don't shift them */
+  /* Fixed slot sized to "lang + Invite bot" (EN, the widest), so pages without the invite button
+     (dashboard) keep the language button in the same place */
+  min-width: 222px;
 }
 
 .lang-btn,
