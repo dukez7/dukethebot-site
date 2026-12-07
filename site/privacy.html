@@ -40,12 +40,12 @@
   <main class="container">
     <section class="page-hero">
       <h1 data-i18n="pp.title">Privacy Policy</h1>
-      <p data-i18n="pp.updated">Effective December 6, 2026. Covers the DukeTheBot bot and this website.</p>
+      <p data-i18n="pp.updated">Effective December 7, 2026. Covers the DukeTheBot bot and this website.</p>
     </section>
 
     <section class="sheet legal-card">
       <h3 data-i18n="pp.s1Title">1. Scope</h3>
-      <p data-i18n="pp.s1Body">DukeTheBot is a Discord bot written by dukez7. This page explains what the bot reads, what it stores and for how long, what it sends to other services, and how to ask for data to be deleted. This website sets no cookies and has no tracking; it only remembers your language choice in your browser.</p>
+      <p data-i18n="pp.s1Body">DukeTheBot is a Discord bot written by dukez7. This page explains what the bot reads, what it stores and for how long, what it sends to other services, and how to ask for data to be deleted. This website has no tracking. It remembers your language choice in your browser, and if you log in to the dashboard, a login cookie keeps you signed in.</p>
 
       <h3 data-i18n="pp.s2Title">2. What the bot reads</h3>
       <ul>
@@ -62,6 +62,7 @@
         <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
         <li data-i18n="pp.s3L5">Reaction roles (data/reactionroles.json): message, channel, emoji and role IDs, plus the title and text of embeds made with /reactionrole create. Embed images stay on Discord. The bot doesn’t keep track of who reacted.</li>
         <li data-i18n="pp.s3L6">Music that is playing (data/music-resume.json): voice and text channel IDs, titles and links of the queued tracks, who asked for each track (Discord ID, name and avatar), volume, loop mode and position, so the bot can resume after a restart. It is deleted when the music stops, or when the bot comes back more than 10 minutes later.</li>
+        <li data-i18n="pp.s3L7">Dashboard logins (data/sessions.json): when you log in to the dashboard with Discord, the bot stores your Discord ID, name and avatar, and the list of your servers with your permissions in each, for 7 days or until you log out. A cookie in your browser links you to that login. The bot doesn't keep your Discord password or login tokens.</li>
       </ul>
 
       <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
