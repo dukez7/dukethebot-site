@@ -375,7 +375,7 @@ window.DUKE_COMMANDS = [
   { name: '/vietqr', cat: 'utility', perm: 'everyone', vi: 'Tạo mã QR chuyển khoản ngân hàng VietQR, có thể kèm tên, số tiền và nội dung.', en: 'Make a VietQR bank transfer QR code, with an optional name, amount and note.' },
   { name: '/members role|voice', cat: 'utility', perm: 'manageGuild', vi: 'Liệt kê thành viên theo role hoặc kênh voice, có nút copy danh sách.', en: 'List members by role or voice channel, with a button to copy the list.' },
   { name: '/avatar <user>', cat: 'utility', perm: 'everyone', vi: 'Xem avatar cỡ lớn (ưu tiên avatar riêng trong server).', en: 'Show a member’s avatar at full size (their server avatar if they have one).' },
-  { name: '/extension', cat: 'utility', perm: 'everyone', vi: 'Link tải extension Chrome DF Auto Redeem và theme TUI Firefox.', en: 'Download links for the DF Auto Redeem Chrome extension and the TUI Firefox theme.' },
+  { name: '/extension', cat: 'utility', perm: 'everyone', vi: 'Link tải extension Chrome DF Auto Redeem và bộ cài theme TUI Firefox cho Windows.', en: 'Download links for the DF Auto Redeem Chrome extension and the Windows installer for the TUI Firefox theme.' },
 
   { name: '/giveaway start|roll|voice|history', cat: 'fun', perm: 'manageGuild', vi: 'Tạo giveaway có nút tham gia, quay ngay, quay trong kênh voice bằng GIF, hoặc xem lịch sử.', en: 'Run giveaways with a join button, draw early, spin a wheel GIF in voice, or view past draws.' },
   { name: '/cat', cat: 'fun', perm: 'everyone', vi: 'Gửi một ảnh mèo ngẫu nhiên từ TheCatAPI.', en: 'Post a random cat picture from TheCatAPI.' },
