@@ -638,6 +638,42 @@ main.container { padding-bottom: 4.5rem; }
 
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.donate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem 3rem;
+}
+.donate .sheet-head { margin-bottom: 1.5rem; }
+.donate-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.donate-links li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.donate-links li > span { font-size: var(--t-sm); color: var(--ink-soft); }
+
+/* The QR is a die-cut sticker, tilted like the mascot; hover lays it flat for scanning. */
+.donate-qr {
+  position: relative;
+  margin: 0 1rem 0 0;
+  width: 13rem;
+  padding: 1rem 1rem 0.9rem;
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 8px var(--grey-light), var(--lift);
+  text-align: center;
+  rotate: -4deg;
+  transition: rotate 200ms ease;
+}
+.donate-qr:hover { rotate: 0deg; }
+.donate-qr img { display: block; width: 160px; height: auto; margin: 0 auto; }
+.donate-qr figcaption { margin-top: 0.5rem; font-size: var(--t-sm); color: var(--ink-soft); line-height: 1.4; }
+.donate-qr .chip {
+  position: absolute;
+  top: -0.9rem;
+  right: -1.4rem;
+  background: var(--peach);
+  rotate: 7deg;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
@@ -661,6 +697,8 @@ main.container { padding-bottom: 4.5rem; }
 }
 
 @media (max-width: 860px) {
+  .donate { grid-template-columns: 1fr; }
+  .donate-qr { justify-self: center; margin: 1rem 0 0; }
   .hero { grid-template-columns: 1fr; padding-top: 1rem; }
   .hero-art { width: min(80%, 320px); grid-row: 1; }
   .features { grid-template-columns: 1fr; }
@@ -673,6 +711,7 @@ main.container { padding-bottom: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .donate-qr { transition: none; }
   html { scroll-behavior: auto; }
   .mascot, .flipper, .hero-art .chip, .stuck { animation: none; }
   .note { display: none; }
