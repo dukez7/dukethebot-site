@@ -359,6 +359,7 @@ window.DUKE_I18N = {
 
 window.DUKE_COMMANDS = [
   { name: '/play <query>', cat: 'music', perm: 'everyone', vi: 'Phát nhạc từ tên bài hoặc link (YouTube, SoundCloud, Spotify, link trực tiếp).', en: 'Play a song by name or link (YouTube, SoundCloud, Spotify, direct link).' },
+  { name: '/search <query>', cat: 'music', perm: 'everyone', vi: 'Tìm bài theo tên hoặc link, chọn 1 trong tối đa 10 kết quả để thêm vào hàng chờ.', en: 'Search by song name or link and pick one of up to 10 results to add to the queue.' },
   { name: '/skip', cat: 'music', perm: 'everyone', vi: 'Bỏ qua bài đang phát.', en: 'Skip the current track.' },
   { name: '/stop', cat: 'music', perm: 'everyone', vi: 'Dừng nhạc và rời kênh voice.', en: 'Stop playback and leave the voice channel.' },
   { name: '/pause', cat: 'music', perm: 'everyone', vi: 'Tạm dừng nhạc.', en: 'Pause playback.' },
