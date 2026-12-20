@@ -52,17 +52,19 @@
         <li data-i18n="pp.s2L1">Server messages: the bot uses Discord’s Message Content permission to read new messages and detect spam. It keeps each person’s last few messages in memory for about 30 seconds to spot repeats and floods, then drops them. These messages are never written to disk.</li>
         <li data-i18n="pp.s2L2">Commands you run: the bot reads what you type into a command (a song name, a Riot ID, a video link, an image) to carry it out.</li>
         <li data-i18n="pp.s2L3">Members joining and leaving: the bot uses Discord’s Server Members permission to know when someone joins or leaves, and posts a welcome or goodbye message with their name and avatar if the server turned that on. The bot doesn’t store these events.</li>
+        <li data-i18n="pp.s2L4">Video links in chat: if the server turned on the repost button, the bot looks for TikTok, Instagram, Facebook and YouTube Shorts links in new messages to show a "Repost video" button. The video is only downloaded when someone presses it.</li>
       </ul>
 
       <h3 data-i18n="pp.s3Title">3. What the bot stores</h3>
       <ul>
-        <li data-i18n="pp.s3L1">Server settings (data/guilds.json): server ID, language, honeypot channel ID, admin role, ticket category, log channel, update announcement channel, welcome/goodbye channels and text, warning message ID, timeout length and anti-spam limits.</li>
+        <li data-i18n="pp.s3L1">Server settings (data/guilds.json): server ID, language, honeypot channel ID, admin role, ticket category, log channel, update announcement channel, welcome/goodbye channels and text, warning message ID, timeout length, anti-spam limits and whether the repost button is on.</li>
         <li data-i18n="pp.s3L2">Giveaways (data/giveaways.json, data/giveaway-history.json): running giveaways with entrant IDs, and a draw history with the prize, time, host ID, entrant IDs, and the winners’ IDs and names at draw time. History is deleted after 30 days.</li>
         <li data-i18n="pp.s3L3">Logs (logs/): moderation actions, admin commands and errors, with Discord usernames and IDs. When someone posts in the honeypot channel, the text of that message is logged too. Logs are deleted after 30 days.</li>
         <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
         <li data-i18n="pp.s3L5">Reaction roles (data/reactionroles.json): message, channel, emoji and role IDs, plus the title and text of embeds made with /reactionrole create. Embed images stay on Discord. The bot doesn’t keep track of who reacted.</li>
         <li data-i18n="pp.s3L6">Music that is playing (data/music-resume.json): voice and text channel IDs, titles and links of the queued tracks, who asked for each track (Discord ID, name and avatar), volume, loop mode and position, so the bot can resume after a restart. It is deleted when the music stops, or when the bot comes back more than 10 minutes later.</li>
         <li data-i18n="pp.s3L7">Dashboard logins (data/sessions.json): when you log in to the dashboard with Discord, the bot stores your Discord ID, name and avatar, and the list of your servers with your permissions in each, for 7 days or until you log out. A cookie in your browser links you to that login. The bot doesn't keep your Discord password or login tokens.</li>
+        <li data-i18n="pp.s3L8">Reminders (data/reminders.json): server, channel and user IDs, the reminder text, when it was set and when it is due. A reminder is deleted as soon as it is sent or you cancel it.</li>
       </ul>
 
       <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
@@ -78,6 +80,7 @@
         <li data-i18n="pp.s5L6">/vietqr: the bank, account number, name, amount and note you enter are sent to VietQR (vietqr.io) to make the QR code. The bot doesn’t store them, but the QR code is posted publicly in the channel.</li>
         <li data-i18n="pp.s5L7">/tts: while text-to-speech is on, messages in that channel from people in the voice channel (with their display name) are sent out to make the audio: Vietnamese messages to Google Translate (translate.google.com), all others to Microsoft Edge’s read-aloud service (speech.platform.bing.com). The bot doesn’t store them.</li>
         <li data-i18n="pp.s5L8">/workshop: the Workshop ID you enter is sent to Steam’s public API (api.steampowered.com, store.steampowered.com) to look up the item. The request contains nothing about you.</li>
+        <li data-i18n="pp.s5L9">/translate and the Translate menu: the text you translate is sent to Google Translate (translate.googleapis.com). The bot doesn’t store the text or the translation.</li>
       </ul>
 
       <h3 data-i18n="pp.s6Title">6. Sharing</h3>
