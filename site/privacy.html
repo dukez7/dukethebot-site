@@ -52,7 +52,7 @@
         <li data-i18n="pp.s2L1">Server messages: the bot uses Discord’s Message Content permission to read new messages and detect spam. It keeps each person’s last few messages in memory for about 30 seconds to spot repeats and floods, then drops them. These messages are never written to disk.</li>
         <li data-i18n="pp.s2L2">Commands you run: the bot reads what you type into a command (a song name, a Riot ID, a video link, an image) to carry it out.</li>
         <li data-i18n="pp.s2L3">Members joining and leaving: the bot uses Discord’s Server Members permission to know when someone joins or leaves, and posts a welcome or goodbye message with their name and avatar if the server turned that on. The bot doesn’t store these events.</li>
-        <li data-i18n="pp.s2L4">Video links in chat: if the server turned on auto repost, the bot looks for TikTok, Instagram, Facebook and YouTube Shorts links in new messages, downloads the video with yt-dlp and reposts it in the channel.</li>
+        <li data-i18n="pp.s2L4">Video links in chat: if the server turned on auto repost, the bot looks for TikTok, Instagram, Threads, Facebook and YouTube Shorts links in new messages, downloads the video and reposts it in the channel.</li>
       </ul>
 
       <h3 data-i18n="pp.s3Title">3. What the bot stores</h3>
@@ -74,7 +74,7 @@
       <ul>
         <li data-i18n="pp.s5L1">Music: the song name or link you enter is used to search YouTube, SoundCloud and Spotify.</li>
         <li data-i18n="pp.s5L2">/valorant: the Riot ID you enter is sent to the HenrikDev API. Rank icons, player cards and the agent list come from valorant-api.com.</li>
-        <li data-i18n="pp.s5L3">/repost: the link you enter is opened with yt-dlp to download the video or photos from Facebook, Instagram, TikTok or YouTube Shorts. For TikTok photo posts the bot also reads the post’s TikTok page. The post’s caption is copied into the reply. For Instagram posts that need a login, the bot uses its own Instagram account, never yours.</li>
+        <li data-i18n="pp.s5L3">/repost: the link you enter is opened with yt-dlp to download the video or photos from Facebook, Instagram, TikTok or YouTube Shorts. For TikTok photo posts the bot also reads the post’s TikTok page. For Threads links the bot reads the post’s public Threads embed page instead of using yt-dlp. The post’s caption is copied into the reply. For Instagram posts that need a login, the bot uses its own Instagram account, never yours.</li>
         <li data-i18n="pp.s5L4">/cat and /dog: the bot fetches a random picture from TheCatAPI (thecatapi.com) or TheDogAPI (thedogapi.com). The request contains nothing about you.</li>
         <li data-i18n="pp.s5L5">/exchange: the bot fetches exchange rates from Vietcombank’s public API (vietcombank.com.vn). The request contains nothing about you.</li>
         <li data-i18n="pp.s5L6">/vietqr: the bank, account number, name, amount and note you enter are sent to VietQR (vietqr.io) to make the QR code. The bot doesn’t store them, but the QR code is posted publicly in the channel.</li>
