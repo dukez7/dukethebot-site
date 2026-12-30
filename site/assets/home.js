@@ -184,7 +184,7 @@
     }
     if (e.image) node.append(el('div', 'dc-embed-image', img(e.image.url)));
     const foot = [e.footer?.text, e.timestamp && `${t('dc.today')} ${clock(Date.now())}`].filter(Boolean).join(' • ');
-    if (foot) node.append(el('div', 'dc-embed-foot', foot));
+    if (foot) node.append(el('div', 'dc-embed-foot', e.footer?.icon_url ? img(e.footer.icon_url) : null, foot));
     return node;
   }
 

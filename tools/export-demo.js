@@ -91,6 +91,7 @@ const MEDIA = 'https://media.invalid/'; // builders want absolute URLs; toJson t
 const LOCAL = './assets/img/demo/';
 const toJson = (payload) => JSON.parse(JSON.stringify(payload, (k, v) => (k === 'files' || k === 'allowedMentions' ? undefined : v))
   .replaceAll('attachment://source.png', `${LOCAL}youtube.webp`)
+  .replaceAll('attachment://duke.png', `${LOCAL}duke-music.webp`)
   .replaceAll(MEDIA, LOCAL));
 
 async function scenes(lang) {

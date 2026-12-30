@@ -67,7 +67,11 @@ window.DUKE_DEMO = {
          "url": "./assets/img/demo/cover.webp"
         },
         "thumbnail": {
-         "url": "./assets/img/demo/youtube.webp"
+         "url": "./assets/img/demo/duke-music.webp"
+        },
+        "footer": {
+         "text": "YouTube",
+         "icon_url": "./assets/img/demo/youtube.webp"
         },
         "fields": [
          {
@@ -604,7 +608,11 @@ window.DUKE_DEMO = {
          "url": "./assets/img/demo/cover.webp"
         },
         "thumbnail": {
-         "url": "./assets/img/demo/youtube.webp"
+         "url": "./assets/img/demo/duke-music.webp"
+        },
+        "footer": {
+         "text": "YouTube",
+         "icon_url": "./assets/img/demo/youtube.webp"
         },
         "fields": [
          {

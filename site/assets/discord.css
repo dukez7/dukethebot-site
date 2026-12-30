@@ -98,6 +98,7 @@
 .dc-embed-image { grid-column: 1 / -1; margin-top: 1rem; }
 .dc-embed-image img { width: 100%; height: auto; border-radius: 4px; }
 .dc-embed-foot { grid-column: 1 / -1; font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.dc-embed-foot img { display: inline-block; width: 20px; height: 20px; margin-right: 8px; border-radius: 0; object-fit: contain; vertical-align: middle; }
 
 /* Attachments, buttons, reactions */
 .dc-media { position: relative; width: fit-content; margin-top: 0.25rem; border-radius: 8px; overflow: hidden; }
