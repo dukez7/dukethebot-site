@@ -310,7 +310,7 @@ code {
 
 .footer { padding: 1.6rem 0; font-size: 0.95rem; color: var(--soft); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; }
-.footer-inner > img { width: 46px; height: 46px; }
+.footer-inner > img { width: 46px; height: 46px; border-radius: 50%; }
 .footer-inner > span { margin-right: auto; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .footer-links a { padding: 0.6rem 0; text-decoration: none; }
