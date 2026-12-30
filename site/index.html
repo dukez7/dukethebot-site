@@ -5,24 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DukeTheBot · Discord bot</title>
   <meta name="description" content="DukeTheBot is a Discord bot for music, honeypot spam catching with DM appeals, background removal for emojis and stickers, Valorant stats, giveaways and cat pictures.">
-  <meta name="theme-color" content="#2f6b4f">
+  <meta name="theme-color" content="#0f1a45">
   <link rel="icon" type="image/webp" href="./assets/img/logo-96.webp">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/discord.css">
   <script src="./config.js" defer></script>
   <script src="./assets/i18n.js" defer></script>
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/demo.js" defer></script>
+  <script src="./assets/home.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to main content</a>
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./index.html">
-        <img src="./assets/img/logo-96.webp" alt="" width="48" height="48">
+        <img src="./assets/img/logo-96.webp" alt="" width="44" height="44">
         <span>DukeTheBot</span>
       </a>
 
       <nav class="nav-links" id="nav-links">
-        <a class="active" href="./index.html" data-i18n="nav.home">Home</a>
+        <a class="active" aria-current="page" href="./index.html" data-i18n="nav.home">Home</a>
         <a href="./commands.html" data-i18n="nav.commands">Commands</a>
         <a href="./legal.html" data-i18n="nav.legal">Terms</a>
         <a href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
@@ -30,139 +34,151 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <button class="ghost" id="lang-toggle" type="button" lang="vi">Tiếng Việt</button>
         <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Invite bot</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+        <button class="ghost menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="container hero">
+  <main id="main">
+    <section class="room">
+      <video id="room-video" src="./assets/img/room.mp4" poster="./assets/img/room.webp" width="1906" height="666" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <button class="ghost" id="room-pause" type="button" data-i18n="hero.pause">Pause animation</button>
+    </section>
+
+    <section class="container intro">
+      <h1 data-i18n="hero.title">Let Duke watch your server</h1>
       <div>
-        <h1 data-i18n="hero.title">A Discord bot for music, moderation and handy extras</h1>
-        <p data-i18n="hero.subtitle">DukeTheBot plays music in voice channels, catches spam accounts with a honeypot channel and lets them appeal by DM, and helps run the server with welcome messages, reaction roles and member lists. It also removes image backgrounds for emojis and stickers, reposts videos and photo posts, and has giveaways, Valorant lookups and cat and dog pictures.</p>
-        <div class="hero-cta">
+        <p data-i18n="hero.subtitle">A Discord bot that plays music in voice, catches spam accounts and handles small jobs like giveaways, reposting videos and cutting out backgrounds.</p>
+        <div class="btn-row">
           <a class="btn btn-primary" data-invite-link href="#" data-i18n="hero.ctaInvite">Add to your server</a>
           <a class="btn btn-secondary" href="./commands.html" data-i18n="hero.ctaCommands">See all commands</a>
         </div>
-        <div class="hero-meta">
-          <span>✓ <span data-i18n="hero.meta1">Settings per server</span></span>
-          <span>✓ <span data-i18n="hero.meta2">No Administrator permission</span></span>
-          <span>✓ <span data-i18n="hero.meta3">Free to use</span></span>
-        </div>
-      </div>
-      <div class="hero-art">
-        <!-- Two-sided sticker: the flipper turns it over every few seconds -->
-        <div class="mascot">
-          <div class="flipper">
-            <img class="face" src="./assets/img/logo.webp" alt="DukeTheBot" width="420" height="420">
-            <img class="face back" src="./assets/img/duke-music.webp" alt="" width="420" height="420">
-          </div>
-        </div>
-        <span class="chip" aria-hidden="true">/play</span>
-        <span class="chip" aria-hidden="true">/cat</span>
-        <span class="note" aria-hidden="true">♪</span>
-        <span class="note" aria-hidden="true">♫</span>
-        <span class="note" aria-hidden="true">♪</span>
+        <small data-i18n="hero.note">Free, and it never asks for Administrator.</small>
       </div>
     </section>
 
-    <section class="container section">
-      <div class="sheet">
-        <div class="sheet-head">
-          <h2 data-i18n="features.title">Features</h2>
-          <p data-i18n="features.sub">The Privacy page lists what the bot stores and for how long.</p>
+    <section class="container demo">
+      <h2 data-i18n="demo.title">Look around Duke’s server</h2>
+      <p class="lead" data-i18n="demo.sub">Click a channel to see how the bot replies.</p>
+      <div class="demo-frame">
+        <div class="dc" id="dc"></div>
+        <div class="demo-about">
+          <article data-scene="music">
+            <h3 data-i18n="demo.music.title">Music</h3>
+            <p data-i18n="demo.music.desc">Plays from YouTube, Spotify, SoundCloud and direct links. If the bot has to restart, the song resumes from the same spot a few seconds later.</p>
+            <div class="tag-row"><code>/play</code><code>/queue</code><code>/tts auto</code></div>
+            <img src="./assets/img/stickers/f_gg.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="honeypot">
+            <h3 data-i18n="demo.honeypot.title">Catch spam accounts</h3>
+            <p data-i18n="demo.honeypot.desc">The honeypot channel carries this warning. Anyone who still posts there has the message deleted, gets timed out, and has their recent messages in other channels cleaned up.</p>
+            <div class="tag-row"><code>/setup spamcatch</code><code>/setup antispam</code></div>
+            <img src="./assets/img/stickers/f_headshot.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="sticker">
+            <h3 data-i18n="demo.sticker.title">Cut out stickers</h3>
+            <p data-i18n="demo.sticker.desc">Right-click a message with an image, pick Apps → Remove background, then add the result to the server with a button. To keep an image or GIF as it is, pick Add as sticker.</p>
+            <div class="tag-row"><code>/removebg</code></div>
+            <img src="./assets/img/stickers/s_celebrate.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="clips">
+            <h3 data-i18n="demo.clips.title">Repost videos and photos</h3>
+            <p data-i18n="demo.clips.desc">With auto repost on, just paste a TikTok, Instagram, Threads, Facebook or YouTube Shorts link. The bot replies at once, then swaps in a video that plays inside Discord.</p>
+            <div class="tag-row"><code>/setup repost</code><code>/repost</code></div>
+            <img src="./assets/img/stickers/f_rush_b.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="welcome">
+            <h3 data-i18n="demo.welcome.title">Greet new members</h3>
+            <p data-i18n="demo.welcome.desc">Welcome and goodbye messages go to the channel you pick. Use the default line or write your own.</p>
+            <div class="tag-row"><code>/setup welcome</code><code>/setup goodbye</code></div>
+            <img src="./assets/img/stickers/w_wave.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="roles">
+            <h3 data-i18n="demo.roles.title">Self-serve roles</h3>
+            <p data-i18n="demo.roles.desc">Members react to get a role and remove the reaction to drop it. You set the title, text and image.</p>
+            <div class="tag-row"><code>/reactionrole</code><code>/members</code></div>
+            <img src="./assets/img/stickers/s_love.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="giveaway">
+            <h3 data-i18n="demo.giveaway.title">Giveaways</h3>
+            <p data-i18n="demo.giveaway.desc">A join button and a countdown, and it keeps running if the bot restarts. You can also draw from the people in a voice channel.</p>
+            <div class="tag-row"><code>/giveaway start</code><code>/giveaway voice</code></div>
+            <img src="./assets/img/stickers/w_party.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="dm">
+            <h3 data-i18n="demo.dm.title">Appeals by DM</h3>
+            <p data-i18n="demo.dm.desc">Members in timeout can’t press buttons in the server, so the bot DMs them a button to open a ticket. Anyone caught by mistake can still appeal.</p>
+            <div class="tag-row"><code>/setup spamcatch</code></div>
+            <img src="./assets/img/stickers/s_think.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
+          <article data-scene="ticket">
+            <h3 data-i18n="demo.ticket.title">Tickets only admins see</h3>
+            <p data-i18n="demo.ticket.desc">Each appeal opens a private channel. Admins read the reason and the explanation, then settle it with a button.</p>
+            <div class="tag-row"><code>/setup spamcatch</code><code>/timeout</code></div>
+            <img src="./assets/img/stickers/f_cover_me.webp" alt="" width="168" height="168" loading="lazy">
+          </article>
         </div>
-        <div class="features">
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🎵</div>
-          <div>
-            <h3 data-i18n="f1.title">Music</h3>
-            <p data-i18n="f1.desc">Plays from YouTube (including playlists and Mix/Radio), SoundCloud, Spotify and direct links. The Now Playing panel has buttons for volume, pause, skip and stop. If the bot restarts for an update, it comes back a few seconds later and continues the song where it stopped. /tts auto reads a chat channel aloud to the people in your voice channel, in Vietnamese or English.</p>
-            <div class="tag-row"><span class="chip">/play</span><span class="chip">/queue</span><span class="chip">/loop</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🛡️</div>
-          <div>
-            <h3 data-i18n="f2.title">Spam Catch and DM appeals</h3>
-            <p data-i18n="f2.desc">Anyone who posts in the honeypot channel has the message deleted, gets timed out, and has their recent messages in other channels cleaned up. The bot DMs them an appeal button, and the appeal opens a ticket channel only admins can see.</p>
-            <div class="tag-row"><span class="chip">/setup spamcatch</span><span class="chip">/setup antispam</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">✂️</div>
-          <div>
-            <h3 data-i18n="f3.title">Background removal for emojis and stickers</h3>
-            <p data-i18n="f3.desc">Use /removebg, or right-click a message with an image and pick Apps → Remove background. The IS-Net model runs on the bot’s own server, so there are no API fees. You get a 320×320 PNG, with an optional white outline, and one button adds it to the server. To keep an image or animated GIF as it is, pick Apps → Add as sticker or Add as emoji.</p>
-            <div class="tag-row"><span class="chip">/removebg</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">👥</div>
-          <div>
-            <h3 data-i18n="f4.title">Server and member tools</h3>
-            <p data-i18n="f4.desc">Greet new members and post when someone leaves, each in a channel you choose, with your own text. /reactionrole posts an embed where members react to get roles. /timeout, /untimeout and /clear cover quick moderation, /members lists members by role or voice channel, and /setup updates posts the bot’s new features in a channel.</p>
-            <div class="tag-row"><span class="chip">/setup welcome</span><span class="chip">/reactionrole</span><span class="chip">/members</span><span class="chip">/timeout</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🧰</div>
-          <div>
-            <h3 data-i18n="f5.title">Utilities</h3>
-            <p data-i18n="f5.desc">/repost reposts public Facebook, Instagram, Threads or TikTok posts and YouTube Shorts into Discord. A TikTok photo slideshow comes back as a video with its music, and Instagram, Threads and Facebook posts arrive with every photo and video and the full caption. Nothing is written to disk. /valorant makes a stat card from the last 10 ranked matches, /vietqr makes a bank transfer QR code, and /exchange shows Vietcombank rates for USD, JPY, KRW and CNY.</p>
-            <div class="tag-row"><span class="chip">/repost</span><span class="chip">/valorant</span><span class="chip">/vietqr</span><span class="chip">/exchange</span></div>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">🎉</div>
-          <div>
-            <h3 data-i18n="f6.title">Fun</h3>
-            <p data-i18n="f6.desc">Giveaways have a join button and a countdown, and keep running after the bot restarts. /giveaway voice spins a wheel GIF to pick someone in a voice channel. /cat and /dog post a random picture, and /game links to the browser games.</p>
-            <div class="tag-row"><span class="chip">/giveaway</span><span class="chip">/cat</span><span class="chip">/dog</span><span class="chip">/game</span></div>
-          </div>
-        </article>
+      </div>
+      <p class="demo-more"><span data-i18n="demo.more">The bot also looks up Valorant ranks, checks the weather, translates, makes VietQR codes, sets reminders and reads chat aloud in voice.</span> <a href="./commands.html" data-i18n="hero.ctaCommands">See all commands</a></p>
+    </section>
+
+    <section class="snowband" id="setup">
+      <div class="container">
+        <h2 data-i18n="setup.title">Turn on Spam Catch in about a minute</h2>
+        <p class="lead" data-i18n="setup.sub">For admins. Set it up once and Duke keeps watch.</p>
+        <ol class="steps">
+          <li>
+            <img src="./assets/img/stickers/s_wave.webp" alt="" width="142" height="142" loading="lazy">
+            <h3 data-i18n="s1.title">Invite the bot</h3>
+            <p data-i18n="s1.desc">Click Invite bot above or run /invite. The bot asks only for the permissions it uses, never Administrator.</p>
+          </li>
+          <li>
+            <img src="./assets/img/stickers/f_cover_me.webp" alt="" width="142" height="142" loading="lazy">
+            <h3 data-i18n="s2.title">Create a channel and category</h3>
+            <p data-i18n="s2.desc">Create a honeypot channel (for example #spam-catch) and a category for tickets that @everyone can’t see.</p>
+          </li>
+          <li>
+            <img src="./assets/img/stickers/s_think.webp" alt="" width="142" height="142" loading="lazy">
+            <h3 data-i18n="s3.title">Order the roles</h3>
+            <p data-i18n="s3.desc">In Server Settings → Roles, drag the bot’s role above your regular member roles.</p>
+          </li>
+          <li>
+            <img src="./assets/img/stickers/s_ok.webp" alt="" width="142" height="142" loading="lazy">
+            <h3 data-i18n="s4.title">Run /setup</h3>
+            <p data-i18n="s4.desc">Run /setup spamcatch. Other /setup commands change the language, turn on welcome and goodbye messages, and pick a channel for update announcements.</p>
+          </li>
+        </ol>
+        <div class="tip">
+          <img src="./assets/img/emoji/warn.webp" alt="" width="70" height="70" loading="lazy">
+          <p data-i18n="setup.tip">Discord won’t let a bot time out anyone whose highest role is at or above the bot’s role, even if the bot has Administrator. If timeouts fail, check step 3.</p>
         </div>
       </div>
     </section>
 
-    <section class="container section" id="setup">
-      <div class="section-head">
-        <h2 data-i18n="setup.title">Admin setup</h2>
-        <p data-i18n="setup.sub">Turning on Spam Catch in a new server takes about a minute.</p>
+    <section class="wall">
+      <div class="container">
+        <h2 id="stickers-h" data-i18n="stickers.title">Duke’s stickers</h2>
+        <p class="lead" data-i18n="stickers.sub">Duke shows up in almost every reply the bot sends.</p>
+        <div class="packs" role="tablist" aria-labelledby="stickers-h">
+          <button class="ghost" type="button" role="tab" aria-controls="sticker-grid" data-i18n="stickers.daily">Everyday</button>
+          <button class="ghost" type="button" role="tab" aria-controls="sticker-grid" data-i18n="stickers.winter">Winter</button>
+          <button class="ghost" type="button" role="tab" aria-controls="sticker-grid" data-i18n="stickers.fps">FPS</button>
+        </div>
+        <div class="sticker-grid" id="sticker-grid" role="tabpanel" aria-labelledby="stickers-h"></div>
       </div>
-      <ol class="steps">
-        <li class="step">
-          <h3 data-i18n="s1.title">Invite the bot</h3>
-          <p data-i18n="s1.desc">Click Invite bot above or run /invite. The bot asks only for the permissions it uses, never Administrator.</p>
-        </li>
-        <li class="step">
-          <h3 data-i18n="s2.title">Create a channel and category</h3>
-          <p data-i18n="s2.desc">Create a honeypot channel (for example #spam-catch) and a category for tickets that @everyone can’t see.</p>
-        </li>
-        <li class="step">
-          <h3 data-i18n="s3.title">Order the roles</h3>
-          <p data-i18n="s3.desc">In Server Settings → Roles, drag the bot’s role above your regular member roles.</p>
-        </li>
-        <li class="step">
-          <h3 data-i18n="s4.title">Run /setup</h3>
-          <p data-i18n="s4.desc">Run /setup spamcatch. Other /setup commands change the language, turn on welcome and goodbye messages, and pick a channel for update announcements.</p>
-        </li>
-      </ol>
-      <p class="callout" data-i18n="setup.tip">Discord won’t let a bot time out anyone whose highest role is at or above the bot’s role, even if the bot has Administrator. If timeouts fail, check step 3.</p>
     </section>
 
-    <section class="container section" id="donate">
-      <div class="sheet donate">
-        <div class="donate-main">
-          <div class="sheet-head">
-            <h2 data-i18n="donate.title">Support DukeTheBot</h2>
-            <p data-i18n="donate.sub">The bot is free to use. If you find it useful, you can buy me a coffee to help pay for the server.</p>
-          </div>
+    <section class="donate" id="donate">
+      <div class="container donate-inner">
+        <img src="./assets/img/stickers/s_coffee.webp" alt="" width="250" height="250" loading="lazy">
+        <div>
+          <h2 data-i18n="donate.title">Buy Duke a coffee</h2>
+          <p class="lead" data-i18n="donate.sub">The bot is free. If you find it useful, you can help pay for the server.</p>
           <ul class="donate-links">
             <li>
-              <a class="btn btn-primary" href="https://ko-fi.com/dukez7" target="_blank" rel="noopener noreferrer">☕ <span data-i18n="donate.cta">Support on Ko-fi</span></a>
+              <a class="btn btn-secondary" href="https://ko-fi.com/dukez7" target="_blank" rel="noopener noreferrer" data-i18n="donate.cta">Support on Ko-fi</a>
               <span data-i18n="donate.kofiSub">Card or PayPal.</span>
             </li>
             <li>
@@ -172,9 +188,8 @@
           </ul>
         </div>
         <figure class="donate-qr">
-          <span class="chip" data-i18n="donate.bankTitle">Bank transfer (Vietnam)</span>
-          <img src="./assets/img/donate-qr.png" alt="Bank transfer QR code" data-i18n-alt="donate.qrAlt" width="160" height="160">
-          <figcaption data-i18n="donate.bankSub">Scan the code with your banking or e-wallet app.</figcaption>
+          <img src="./assets/img/donate-qr.png" alt="Bank transfer QR code" data-i18n-alt="donate.qrAlt" width="160" height="160" loading="lazy">
+          <figcaption><b data-i18n="donate.bankTitle">Bank transfer (Vietnam)</b> <span data-i18n="donate.bankSub">Scan the code with your banking or e-wallet app.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -182,6 +197,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
+      <img src="./assets/img/emoji/wave.webp" alt="" width="46" height="46">
       <span data-i18n="footer.note">Made by dukez7.</span>
       <div class="footer-links">
         <a href="./index.html" data-i18n="nav.home">Home</a>

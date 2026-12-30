@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy · DukeTheBot</title>
   <meta name="description" content="Privacy Policy for the DukeTheBot Discord bot: what it reads, stores and shares.">
-  <meta name="theme-color" content="#2f6b4f">
+  <meta name="theme-color" content="#0f1a45">
   <link rel="icon" type="image/webp" href="./assets/img/logo-96.webp">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
@@ -14,10 +14,11 @@
   <script src="./assets/app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to main content</a>
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./index.html">
-        <img src="./assets/img/logo-96.webp" alt="" width="48" height="48">
+        <img src="./assets/img/logo-96.webp" alt="" width="44" height="44">
         <span>DukeTheBot</span>
       </a>
 
@@ -25,83 +26,89 @@
         <a href="./index.html" data-i18n="nav.home">Home</a>
         <a href="./commands.html" data-i18n="nav.commands">Commands</a>
         <a href="./legal.html" data-i18n="nav.legal">Terms</a>
-        <a class="active" href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a class="active" aria-current="page" href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a href="./dashboard/" data-i18n="nav.dashboard">Dashboard</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <button class="ghost" id="lang-toggle" type="button" lang="vi">Tiếng Việt</button>
         <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Invite bot</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+        <button class="ghost menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-hero">
-      <h1 data-i18n="pp.title">Privacy Policy</h1>
-      <p data-i18n="pp.updated">Effective December 7, 2026. Covers the DukeTheBot bot and this website.</p>
+  <main id="main">
+    <section class="container page-hero">
+      <div>
+        <h1 data-i18n="pp.title">Privacy Policy</h1>
+        <p class="lead" data-i18n="pp.updated">Effective December 7, 2026. Covers the DukeTheBot bot and this website.</p>
+      </div>
+      <img src="./assets/img/stickers/w_cozy.webp" alt="" width="200" height="200">
     </section>
 
-    <section class="sheet legal-card">
-      <h3 data-i18n="pp.s1Title">1. Scope</h3>
-      <p data-i18n="pp.s1Body">DukeTheBot is a Discord bot written by dukez7. This page explains what the bot reads, what it stores and for how long, what it sends to other services, and how to ask for data to be deleted. This website has no tracking. It remembers your language choice in your browser, and if you log in to the dashboard, a login cookie keeps you signed in.</p>
+    <div class="snowpage">
+      <div class="container"><section class="legal">
+        <h3 data-i18n="pp.s1Title">1. Scope</h3>
+        <p data-i18n="pp.s1Body">DukeTheBot is a Discord bot written by dukez7. This page explains what the bot reads, what it stores and for how long, what it sends to other services, and how to ask for data to be deleted. This website has no tracking. It remembers your language choice in your browser, and if you log in to the dashboard, a login cookie keeps you signed in.</p>
 
-      <h3 data-i18n="pp.s2Title">2. What the bot reads</h3>
-      <ul>
-        <li data-i18n="pp.s2L1">Server messages: the bot uses Discord’s Message Content permission to read new messages and detect spam. It keeps each person’s last few messages in memory for about 30 seconds to spot repeats and floods, then drops them. These messages are never written to disk.</li>
-        <li data-i18n="pp.s2L2">Commands you run: the bot reads what you type into a command (a song name, a Riot ID, a video link, an image) to carry it out.</li>
-        <li data-i18n="pp.s2L3">Members joining and leaving: the bot uses Discord’s Server Members permission to know when someone joins or leaves, and posts a welcome or goodbye message with their name and avatar if the server turned that on. The bot doesn’t store these events.</li>
-        <li data-i18n="pp.s2L4">Video links in chat: if the server turned on auto repost, the bot looks for TikTok, Instagram, Threads, Facebook and YouTube Shorts links in new messages, downloads the video and reposts it in the channel.</li>
-      </ul>
+        <h3 data-i18n="pp.s2Title">2. What the bot reads</h3>
+        <ul>
+          <li data-i18n="pp.s2L1">Server messages: the bot uses Discord’s Message Content permission to read new messages and detect spam. It keeps each person’s last few messages in memory for about 30 seconds to spot repeats and floods, then drops them. These messages are never written to disk.</li>
+          <li data-i18n="pp.s2L2">Commands you run: the bot reads what you type into a command (a song name, a Riot ID, a video link, an image) to carry it out.</li>
+          <li data-i18n="pp.s2L3">Members joining and leaving: the bot uses Discord’s Server Members permission to know when someone joins or leaves, and posts a welcome or goodbye message with their name and avatar if the server turned that on. The bot doesn’t store these events.</li>
+          <li data-i18n="pp.s2L4">Video links in chat: if the server turned on auto repost, the bot looks for TikTok, Instagram, Threads, Facebook and YouTube Shorts links in new messages, downloads the video and reposts it in the channel.</li>
+        </ul>
 
-      <h3 data-i18n="pp.s3Title">3. What the bot stores</h3>
-      <ul>
-        <li data-i18n="pp.s3L1">Server settings (data/guilds.json): server ID, language, honeypot channel ID, admin role, ticket category, log channel, update announcement channel, welcome/goodbye channels and text, warning message ID, timeout length, anti-spam limits and whether auto repost is on.</li>
-        <li data-i18n="pp.s3L2">Giveaways (data/giveaways.json, data/giveaway-history.json): running giveaways with entrant IDs, and a draw history with the prize, time, host ID, entrant IDs, and the winners’ IDs and names at draw time. History is deleted after 30 days.</li>
-        <li data-i18n="pp.s3L3">Logs (logs/): moderation actions, admin commands and errors, with Discord usernames and IDs. When someone posts in the honeypot channel, the text of that message is logged too. Logs are deleted after 30 days.</li>
-        <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
-        <li data-i18n="pp.s3L5">Reaction roles (data/reactionroles.json): message, channel, emoji and role IDs, plus the title and text of embeds made with /reactionrole create. Embed images stay on Discord. The bot doesn’t keep track of who reacted.</li>
-        <li data-i18n="pp.s3L6">Music that is playing (data/music-resume.json): voice and text channel IDs, titles and links of the queued tracks, who asked for each track (Discord ID, name and avatar), volume, loop mode and position, so the bot can resume after a restart. It is deleted when the music stops, or when the bot comes back more than 10 minutes later.</li>
-        <li data-i18n="pp.s3L7">Dashboard logins (data/sessions.json): when you log in to the dashboard with Discord, the bot stores your Discord ID, name and avatar, and the list of your servers with your permissions in each, for 7 days or until you log out. A cookie in your browser links you to that login. The bot doesn't keep your Discord password or login tokens.</li>
-        <li data-i18n="pp.s3L8">Reminders (data/reminders.json): server, channel and user IDs, the reminder text, when it was set and when it is due. A reminder is deleted as soon as it is sent or you cancel it.</li>
-      </ul>
+        <h3 data-i18n="pp.s3Title">3. What the bot stores</h3>
+        <ul>
+          <li data-i18n="pp.s3L1">Server settings (data/guilds.json): server ID, language, honeypot channel ID, admin role, ticket category, log channel, update announcement channel, welcome/goodbye channels and text, warning message ID, timeout length, anti-spam limits and whether auto repost is on.</li>
+          <li data-i18n="pp.s3L2">Giveaways (data/giveaways.json, data/giveaway-history.json): running giveaways with entrant IDs, and a draw history with the prize, time, host ID, entrant IDs, and the winners’ IDs and names at draw time. History is deleted after 30 days.</li>
+          <li data-i18n="pp.s3L3">Logs (logs/): moderation actions, admin commands and errors, with Discord usernames and IDs. When someone posts in the honeypot channel, the text of that message is logged too. Logs are deleted after 30 days.</li>
+          <li data-i18n="pp.s3L4">Appeals: an appeal is posted to a ticket channel in the server that only admins can see. That channel lives on Discord and the bot keeps no copy. The violation reason shown in the ticket is held in memory only and is lost when the bot restarts.</li>
+          <li data-i18n="pp.s3L5">Reaction roles (data/reactionroles.json): message, channel, emoji and role IDs, plus the title and text of embeds made with /reactionrole create. Embed images stay on Discord. The bot doesn’t keep track of who reacted.</li>
+          <li data-i18n="pp.s3L6">Music that is playing (data/music-resume.json): voice and text channel IDs, titles and links of the queued tracks, who asked for each track (Discord ID, name and avatar), volume, loop mode and position, so the bot can resume after a restart. It is deleted when the music stops, or when the bot comes back more than 10 minutes later.</li>
+          <li data-i18n="pp.s3L7">Dashboard logins (data/sessions.json): when you log in to the dashboard with Discord, the bot stores your Discord ID, name and avatar, and the list of your servers with your permissions in each, for 7 days or until you log out. A cookie in your browser links you to that login. The bot doesn't keep your Discord password or login tokens.</li>
+          <li data-i18n="pp.s3L8">Reminders (data/reminders.json): server, channel and user IDs, the reminder text, when it was set and when it is due. A reminder is deleted as soon as it is sent or you cancel it.</li>
+        </ul>
 
-      <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
-      <p data-i18n="pp.s4Body">Images sent to /removebg are processed in memory on the bot’s own server. /repost videos and photos are downloaded into memory, a TikTok slideshow is turned into a video there, and the result is uploaded to Discord. None of it is written to disk or sent to another AI service.</p>
+        <h3 data-i18n="pp.s4Title">4. Images and videos</h3>
+        <p data-i18n="pp.s4Body">Images sent to /removebg are processed in memory on the bot’s own server. /repost videos and photos are downloaded into memory, a TikTok slideshow is turned into a video there, and the result is uploaded to Discord. None of it is written to disk or sent to another AI service.</p>
 
-      <h3 data-i18n="pp.s5Title">5. Outside services</h3>
-      <ul>
-        <li data-i18n="pp.s5L1">Music: the song name or link you enter is used to search YouTube, SoundCloud and Spotify.</li>
-        <li data-i18n="pp.s5L2">/valorant: the Riot ID you enter is sent to the HenrikDev API. Rank icons, player cards and the agent list come from valorant-api.com.</li>
-        <li data-i18n="pp.s5L3">/repost: the link you enter is opened with yt-dlp to download the video or photos from Facebook, Instagram, TikTok or YouTube Shorts. For TikTok photo posts the bot also reads the post’s TikTok page. For Threads links the bot reads the post’s public Threads embed page instead of using yt-dlp. The post’s caption is copied into the reply. For Instagram posts that need a login, the bot uses its own Instagram account, never yours.</li>
-        <li data-i18n="pp.s5L4">/cat and /dog: the bot fetches a random picture from TheCatAPI (thecatapi.com) or TheDogAPI (thedogapi.com). The request contains nothing about you.</li>
-        <li data-i18n="pp.s5L5">/exchange: the bot fetches exchange rates from Vietcombank’s public API (vietcombank.com.vn). The request contains nothing about you.</li>
-        <li data-i18n="pp.s5L6">/vietqr: the bank, account number, name, amount and note you enter are sent to VietQR (vietqr.io) to make the QR code. The bot doesn’t store them, but the QR code is posted publicly in the channel.</li>
-        <li data-i18n="pp.s5L7">/tts: while text-to-speech is on, messages in that channel from people in the voice channel (with their display name) are sent out to make the audio: Vietnamese messages to Google Translate (translate.google.com), all others to Microsoft Edge’s read-aloud service (speech.platform.bing.com). The bot doesn’t store them.</li>
-        <li data-i18n="pp.s5L8">/workshop: the Workshop ID you enter is sent to Steam’s public API (api.steampowered.com, store.steampowered.com) to look up the item. The request contains nothing about you.</li>
-        <li data-i18n="pp.s5L9">/translate and the Translate menu: the text you translate is sent to Google Translate (translate.googleapis.com). The bot doesn’t store the text or the translation.</li>
-        <li data-i18n="pp.s5L10">/weather: the city name you type is sent to Open-Meteo (open-meteo.com) to find the place and get its weather. The bot doesn’t store it.</li>
-      </ul>
+        <h3 data-i18n="pp.s5Title">5. Outside services</h3>
+        <ul>
+          <li data-i18n="pp.s5L1">Music: the song name or link you enter is used to search YouTube, SoundCloud and Spotify.</li>
+          <li data-i18n="pp.s5L2">/valorant: the Riot ID you enter is sent to the HenrikDev API. Rank icons, player cards and the agent list come from valorant-api.com.</li>
+          <li data-i18n="pp.s5L3">/repost: the link you enter is opened with yt-dlp to download the video or photos from Facebook, Instagram, TikTok or YouTube Shorts. For TikTok photo posts the bot also reads the post’s TikTok page. For Threads links the bot reads the post’s public Threads embed page instead of using yt-dlp. The post’s caption is copied into the reply. For Instagram posts that need a login, the bot uses its own Instagram account, never yours.</li>
+          <li data-i18n="pp.s5L4">/cat and /dog: the bot fetches a random picture from TheCatAPI (thecatapi.com) or TheDogAPI (thedogapi.com). The request contains nothing about you.</li>
+          <li data-i18n="pp.s5L5">/exchange: the bot fetches exchange rates from Vietcombank’s public API (vietcombank.com.vn). The request contains nothing about you.</li>
+          <li data-i18n="pp.s5L6">/vietqr: the bank, account number, name, amount and note you enter are sent to VietQR (vietqr.io) to make the QR code. The bot doesn’t store them, but the QR code is posted publicly in the channel.</li>
+          <li data-i18n="pp.s5L7">/tts: while text-to-speech is on, messages in that channel from people in the voice channel (with their display name) are sent out to make the audio: Vietnamese messages to Google Translate (translate.google.com), all others to Microsoft Edge’s read-aloud service (speech.platform.bing.com). The bot doesn’t store them.</li>
+          <li data-i18n="pp.s5L8">/workshop: the Workshop ID you enter is sent to Steam’s public API (api.steampowered.com, store.steampowered.com) to look up the item. The request contains nothing about you.</li>
+          <li data-i18n="pp.s5L9">/translate and the Translate menu: the text you translate is sent to Google Translate (translate.googleapis.com). The bot doesn’t store the text or the translation.</li>
+          <li data-i18n="pp.s5L10">/weather: the city name you type is sent to Open-Meteo (open-meteo.com) to find the place and get its weather. The bot doesn’t store it.</li>
+        </ul>
 
-      <h3 data-i18n="pp.s6Title">6. Sharing</h3>
-      <p data-i18n="pp.s6Body">The bot doesn’t sell, rent or trade your data. Data goes only to Discord and the services in section 5, and only when needed to run a command you invoked.</p>
+        <h3 data-i18n="pp.s6Title">6. Sharing</h3>
+        <p data-i18n="pp.s6Body">The bot doesn’t sell, rent or trade your data. Data goes only to Discord and the services in section 5, and only when needed to run a command you invoked.</p>
 
-      <h3 data-i18n="pp.s7Title">7. Deleting data</h3>
-      <ul>
-        <li data-i18n="pp.s7L1">Logs and giveaway history delete themselves after 30 days.</li>
-        <li data-i18n="pp.s7L2">Admins can turn off Spam Catch with /setup disable, or remove the bot from the server.</li>
-        <li data-i18n="pp.s7L3">To have server settings or logs deleted sooner, email contact@dukethebot.xyz.</li>
-      </ul>
+        <h3 data-i18n="pp.s7Title">7. Deleting data</h3>
+        <ul>
+          <li data-i18n="pp.s7L1">Logs and giveaway history delete themselves after 30 days.</li>
+          <li data-i18n="pp.s7L2">Admins can turn off Spam Catch with /setup disable, or remove the bot from the server.</li>
+          <li data-i18n="pp.s7L3">To have server settings or logs deleted sooner, email contact@dukethebot.xyz.</li>
+        </ul>
 
-      <h3 data-i18n="pp.s8Title">8. Contact and changes</h3>
-      <p data-i18n="pp.s8Body">Send questions about this policy to contact@dukethebot.xyz. When the policy changes, the effective date at the top of this page changes with it.</p>
-      <p><a href="mailto:contact@dukethebot.xyz">contact@dukethebot.xyz</a></p>
-    </section>
+        <h3 data-i18n="pp.s8Title">8. Contact and changes</h3>
+        <p data-i18n="pp.s8Body">Send questions about this policy to contact@dukethebot.xyz. When the policy changes, the effective date at the top of this page changes with it.</p>
+        <p><a href="mailto:contact@dukethebot.xyz">contact@dukethebot.xyz</a></p>
+      </section></div>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
+      <img src="./assets/img/emoji/wave.webp" alt="" width="46" height="46">
       <span data-i18n="footer.note">Made by dukez7.</span>
       <div class="footer-links">
         <a href="./index.html" data-i18n="nav.home">Home</a>

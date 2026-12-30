@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Commands · DukeTheBot</title>
   <meta name="description" content="Every DukeTheBot slash command and right-click menu, searchable.">
-  <meta name="theme-color" content="#2f6b4f">
+  <meta name="theme-color" content="#0f1a45">
   <link rel="icon" type="image/webp" href="./assets/img/logo-96.webp">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
@@ -14,54 +14,61 @@
   <script src="./assets/app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to main content</a>
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./index.html">
-        <img src="./assets/img/logo-96.webp" alt="" width="48" height="48">
+        <img src="./assets/img/logo-96.webp" alt="" width="44" height="44">
         <span>DukeTheBot</span>
       </a>
 
       <nav class="nav-links" id="nav-links">
         <a href="./index.html" data-i18n="nav.home">Home</a>
-        <a class="active" href="./commands.html" data-i18n="nav.commands">Commands</a>
+        <a class="active" aria-current="page" href="./commands.html" data-i18n="nav.commands">Commands</a>
         <a href="./legal.html" data-i18n="nav.legal">Terms</a>
         <a href="./privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a href="./dashboard/" data-i18n="nav.dashboard">Dashboard</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="lang-toggle" type="button">🌐 EN → VI</button>
+        <button class="ghost" id="lang-toggle" type="button" lang="vi">Tiếng Việt</button>
         <a class="btn btn-primary btn-sm" data-invite-link href="#" data-i18n="nav.invite">Invite bot</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="nav-links">☰</button>
+        <button class="ghost menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-hero">
-      <h1 data-i18n="commands.title">Commands</h1>
-      <p data-i18n="commands.sub">Every slash command and right-click menu the bot has.</p>
+  <main id="main">
+    <section class="container page-hero">
+      <div>
+        <h1 data-i18n="commands.title">Duke’s commands</h1>
+        <p class="lead" data-i18n="commands.sub">Type / in Discord and pick DukeTheBot, or search here.</p>
+      </div>
+      <img src="./assets/img/stickers/s_think.webp" alt="" width="200" height="200">
     </section>
 
-    <div class="sheet">
-      <div class="toolbar">
-        <input id="cmd-search" class="search-input" type="search" aria-label="Search" data-i18n-placeholder="commands.search" placeholder="Search commands or descriptions (play, spam, sticker...)">
-        <div class="filter-pills">
-          <button class="pill active" type="button" data-filter="all" data-i18n="filter.all">All</button>
-          <button class="pill" type="button" data-filter="music" data-i18n="filter.music">Music</button>
-          <button class="pill" type="button" data-filter="moderation" data-i18n="filter.moderation">Moderation</button>
-          <button class="pill" type="button" data-filter="members" data-i18n="filter.members">Members</button>
-          <button class="pill" type="button" data-filter="utility" data-i18n="filter.utility">Utilities</button>
-          <button class="pill" type="button" data-filter="fun" data-i18n="filter.fun">Fun</button>
-          <button class="pill" type="button" data-filter="other" data-i18n="filter.other">Other</button>
+    <div class="snowpage">
+      <div class="container">
+        <div class="toolbar">
+          <input id="cmd-search" class="search-input" type="search" aria-label="Search commands" data-i18n-label="commands.searchLabel" data-i18n-placeholder="commands.search" placeholder="Search commands or descriptions, e.g. music, sticker">
+          <div class="filter-pills">
+            <button class="ghost" type="button" aria-pressed="true" data-filter="all" data-i18n="filter.all">All</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="music" data-i18n="filter.music">Music</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="moderation" data-i18n="filter.moderation">Moderation</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="members" data-i18n="filter.members">Members</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="utility" data-i18n="filter.utility">Utilities</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="fun" data-i18n="filter.fun">Fun</button>
+            <button class="ghost" type="button" aria-pressed="false" data-filter="other" data-i18n="filter.other">Other</button>
+          </div>
         </div>
+        <div id="cmd-list" aria-live="polite"></div>
       </div>
-      <section id="cmd-list" class="cmd-list" aria-live="polite"></section>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
+      <img src="./assets/img/emoji/wave.webp" alt="" width="46" height="46">
       <span data-i18n="footer.note">Made by dukez7.</span>
       <div class="footer-links">
         <a href="./index.html" data-i18n="nav.home">Home</a>
