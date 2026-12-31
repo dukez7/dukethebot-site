@@ -32,7 +32,7 @@
   function buildInviteUrl() {
     const id = String(cfg.clientId || '').trim();
     if (!/^\d{17,20}$/.test(id)) return null;
-    const perms = encodeURIComponent(String(cfg.permissions || '2543171740494932'));
+    const perms = encodeURIComponent(String(cfg.permissions || '2543171807603796'));
     return `https://discord.com/oauth2/authorize?client_id=${id}&permissions=${perms}&scope=bot%20applications.commands`;
   }
 

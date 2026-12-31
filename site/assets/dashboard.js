@@ -96,7 +96,7 @@
   function inviteUrl(guildId) {
     const q = new URLSearchParams({
       client_id: cfg.clientId,
-      permissions: cfg.permissions || '2543171740494932',
+      permissions: cfg.permissions || '2543171807603796',
       scope: 'bot applications.commands',
       guild_id: guildId,
       disable_guild_select: 'true',
