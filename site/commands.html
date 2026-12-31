@@ -48,18 +48,16 @@
     </section>
 
     <div class="snowpage">
-      <div class="container">
-        <div class="toolbar">
-          <input id="cmd-search" class="search-input" type="search" aria-label="Search commands" data-i18n-label="commands.searchLabel" data-i18n-placeholder="commands.search" placeholder="Search commands or descriptions, e.g. music, sticker">
-          <div class="filter-pills">
-            <button class="ghost" type="button" aria-pressed="true" data-filter="all" data-i18n="filter.all">All</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="music" data-i18n="filter.music">Music</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="moderation" data-i18n="filter.moderation">Moderation</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="members" data-i18n="filter.members">Members</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="utility" data-i18n="filter.utility">Utilities</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="fun" data-i18n="filter.fun">Fun</button>
-            <button class="ghost" type="button" aria-pressed="false" data-filter="other" data-i18n="filter.other">Other</button>
-          </div>
+      <div class="container cmd-layout">
+        <input id="cmd-search" class="search-input" type="search" aria-label="Search commands" data-i18n-label="commands.searchLabel" data-i18n-placeholder="commands.search" placeholder="Search commands or descriptions, e.g. music, sticker">
+        <div class="filter-pills">
+          <button class="ghost" type="button" aria-pressed="true" data-filter="all" data-i18n="filter.all">All</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="music" data-i18n="filter.music">Music</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="moderation" data-i18n="filter.moderation">Moderation</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="members" data-i18n="filter.members">Members</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="utility" data-i18n="filter.utility">Utilities</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="fun" data-i18n="filter.fun">Fun</button>
+          <button class="ghost" type="button" aria-pressed="false" data-filter="other" data-i18n="filter.other">Other</button>
         </div>
         <div id="cmd-list" aria-live="polite"></div>
       </div>

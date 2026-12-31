@@ -262,10 +262,8 @@ code {
 
 /* Commands */
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-
 .search-input {
-  flex: 1 1 280px;
+  width: 100%;
   min-height: 48px;
   font: 400 var(--t-base) var(--body);
   color: var(--ink);
@@ -277,21 +275,29 @@ code {
 
 .snowpage :focus-visible, .sheet :focus-visible, .snowband :focus-visible { outline-color: var(--red); }
 
-.filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.filter-pills .ghost { min-height: 48px; color: var(--ink); background: var(--paper); border-color: #a9b8e2; }
-.filter-pills .ghost:hover { border-color: var(--ink); }
-.filter-pills .ghost[aria-pressed='true'] { background: var(--ink); color: var(--on); border-color: var(--ink); }
+.cmd-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: start; }
+.cmd-layout .search-input, #cmd-list { grid-column: 2; }
 
-.cmd-group { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 2.4rem 0; border-bottom: 2px solid var(--snow-line); }
-.cmd-group:last-child { border-bottom: 0; }
-.cmd-group header { position: sticky; top: 96px; align-self: start; }
-.cmd-group header img { width: 84px; height: 84px; }
+.filter-pills { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 96px; display: grid; gap: 0.25rem; }
+.filter-pills .ghost { min-height: 48px; font-size: var(--t-base); text-align: left; color: var(--ink-soft); border-color: transparent; }
+.filter-pills .ghost:hover { color: var(--ink); background: var(--snow-line); }
+.filter-pills .ghost[aria-pressed='true'] { background: var(--ink); color: var(--on); }
+
+#cmd-list { display: grid; gap: 1.5rem; }
+.cmd-group { background: var(--paper); border-radius: 16px; padding: 1.2rem 1.6rem 0.6rem; }
+.cmd-group header { display: flex; align-items: center; gap: 0.8rem; padding-bottom: 0.8rem; }
+.cmd-group header img { width: 52px; height: 52px; }
+.cmd-group header .perm { margin-left: auto; }
 .cmd-group h2 { font-size: var(--t-lg); }
-.cmd-group dl { margin: 0; display: grid; gap: 1.1rem; }
-.cmd-group dl > div { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 0.3rem 1.4rem; }
-.cmd-group dt { font: 700 1.15rem / 1.35 var(--display); overflow-wrap: anywhere; }
+.cmd-group dl { margin: 0; }
+.cmd-group dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0.2rem 1.5rem; padding: 0.8rem 0; border-top: 1px solid var(--snow-line); }
+.cmd-group dt { font: 700 1.15rem / 1.4 var(--display); overflow-wrap: anywhere; }
+.cmd-group .args { font: 400 var(--t-sm) / 1.4 var(--body); color: var(--ink-soft); }
 .cmd-group dd { margin: 0; color: var(--ink-soft); }
-.cmd-group .perm { font-weight: 600; color: var(--red-deep); white-space: nowrap; }
+.cmd-group .perm { font-size: var(--t-sm); font-weight: 600; color: var(--red-deep); }
+.cmd-group dd .perm { display: block; margin-top: 0.2rem; }
+.cmd-group .subs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+.cmd-group .subs span { padding: 0.1rem 0.55rem; font-size: var(--t-sm); font-weight: 600; color: var(--ink); background: var(--snow); border-radius: 6px; }
 .cmd-empty { display: flex; align-items: center; gap: 1.2rem; padding: 2.4rem 0; color: var(--ink-soft); }
 .cmd-empty img { width: 84px; height: 84px; }
 
@@ -382,10 +388,14 @@ code {
   .donate-qr { grid-column: 1; }
   .page-hero { gap: 1rem; }
   .page-hero img { width: 110px; height: 110px; }
-  .cmd-group { grid-template-columns: 1fr; gap: 1rem; }
-  .cmd-group header { position: static; display: flex; align-items: center; gap: 0.8rem; }
-  .cmd-group header img { width: 60px; height: 60px; }
-  .cmd-group dl > div { grid-template-columns: 1fr; }
+  .cmd-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cmd-layout .search-input, #cmd-list { grid-column: 1; }
+  .filter-pills { grid-area: auto; position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filter-pills .ghost { min-height: 44px; font-size: var(--t-sm); background: var(--paper); }
+  .cmd-group { padding-inline: 1.1rem; }
+  .cmd-group header { flex-wrap: wrap; }
+  .cmd-group header .perm { margin-left: 0; flex-basis: 100%; }
+  .cmd-group dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

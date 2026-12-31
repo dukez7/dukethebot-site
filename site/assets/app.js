@@ -114,19 +114,24 @@
       const title = document.createElement('h2');
       title.textContent = t(`filter.${cat}`);
       header.append(dukeImg(emoji), title);
+      const perms = new Set(window.DUKE_COMMANDS.filter((c) => c.cat === cat).map((c) => c.perm));
+      const sharedPerm = perms.size === 1;
+      if (sharedPerm && cmds[0].perm !== 'everyone') header.append(permTag(cmds[0].perm));
       const list = document.createElement('dl');
       for (const cmd of cmds) {
         const row = document.createElement('div');
         const name = document.createElement('dt');
-        name.textContent = cmd.name;
+        const { base, args, subs } = splitName(cmd.name);
+        name.textContent = base;
+        if (args) name.append(' ', span('args', args));
         const desc = document.createElement('dd');
         desc.textContent = cmd[currentLang] || cmd.en;
-        if (cmd.perm !== 'everyone') {
-          const perm = document.createElement('span');
-          perm.className = 'perm';
-          perm.textContent = t(`perm.${cmd.perm}`);
-          desc.append(' ', perm);
+        if (subs.length) {
+          const list = span('subs', '');
+          list.append(...subs.map((s) => span('', s)));
+          desc.append(list);
         }
+        if (!sharedPerm && cmd.perm !== 'everyone') desc.append(permTag(cmd.perm));
         row.append(name, desc);
         list.append(row);
       }
@@ -142,6 +147,24 @@
       empty.append(dukeImg('dizzy'), text);
       listEl.append(empty);
     }
+  }
+
+  function span(className, text) {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function permTag(perm) {
+    return span('perm', `${t('commands.needs')} ${t(`perm.${perm}`)}`);
+  }
+
+  // '/event create|send' -> base '/event', subs [create, send]; '/play <query>' -> args '<query>'
+  function splitName(name) {
+    const [, base, rest] = name.match(/^([^<[|]*?)(?:\s+([<[].*|\S*\|.*))?$/) || [null, name, ''];
+    const isSubs = Boolean(rest) && /^[^<[]/.test(rest);
+    return { base, args: isSubs ? '' : rest, subs: isSubs ? rest.split('|') : [] };
   }
 
   function dukeImg(name) {
@@ -179,6 +202,8 @@
         activeFilter = btn.getAttribute('data-filter');
         document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         renderCommands();
+        const layout = document.querySelector('.cmd-layout');
+        if (layout.getBoundingClientRect().top < 0) layout.scrollIntoView();
       });
     });
 
