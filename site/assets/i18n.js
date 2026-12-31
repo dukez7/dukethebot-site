@@ -471,7 +471,7 @@ window.DUKE_COMMANDS = [
   { name: '/avatar <user>', cat: 'utility', perm: 'everyone', vi: 'Xem avatar cỡ lớn (ưu tiên avatar riêng trong server).', en: 'Show a member’s avatar at full size (their server avatar if they have one).' },
   { name: '/extension', cat: 'utility', perm: 'everyone', vi: 'Link tải extension Chrome DF Auto Redeem và bộ cài theme Cyan Mono (Firefox) cho Windows.', en: 'Download links for the DF Auto Redeem Chrome extension and the Windows installer for the Cyan Mono Firefox theme.' },
 
-  { name: '/giveaway start|roll|voice|history', cat: 'fun', perm: 'manageGuild', vi: 'Tạo giveaway có nút tham gia, quay ngay, quay trong kênh voice bằng GIF, hoặc xem lịch sử.', en: 'Run giveaways with a join button, draw early, spin a wheel GIF in voice, or view past draws.' },
+  { name: '/giveaway start|roll|voice|history', cat: 'fun', perm: 'manageGuild', vi: 'Tạo giveaway có nút tham gia, quay ngay, quay trong kênh voice bằng GIF (tối đa 20 lượt liên tiếp), hoặc xem lịch sử.', en: 'Run giveaways with a join button, draw early, spin a wheel GIF in voice (up to 20 rounds in a row), or view past draws.' },
   { name: '/cat', cat: 'fun', perm: 'everyone', vi: 'Gửi một ảnh mèo ngẫu nhiên từ TheCatAPI.', en: 'Post a random cat picture from TheCatAPI.' },
   { name: '/dog', cat: 'fun', perm: 'everyone', vi: 'Gửi một ảnh chó ngẫu nhiên từ TheDogAPI.', en: 'Post a random dog picture from TheDogAPI.' },
   { name: '/game', cat: 'fun', perm: 'everyone', vi: 'Gửi nút mở các game trình duyệt Minigame Arena và Cyber Liquid Tubes (bản nháp).', en: 'Post Play buttons for the Minigame Arena and Cyber Liquid Tubes browser games (Tubes is a draft).' },
