@@ -443,6 +443,7 @@ window.DUKE_COMMANDS = [
   { name: '/setup goodbye', cat: 'moderation', perm: 'manageGuild', vi: 'Gửi tin khi có thành viên rời server, trong kênh riêng.', en: 'Post a message in its own channel when a member leaves.' },
   { name: '/setup test', cat: 'moderation', perm: 'manageGuild', vi: 'Gửi thử tin chào mừng hoặc tạm biệt vào kênh đã chọn, lấy bạn làm ví dụ.', en: 'Post a test welcome or goodbye message in its channel, with you as the example.' },
   { name: '/setup repost', cat: 'moderation', perm: 'manageGuild', vi: 'Tự đăng lại video khi có người dán link TikTok, Instagram, Threads, Facebook hoặc YouTube Shorts vào chat.', en: 'Automatically repost the video when someone pastes a TikTok, Instagram, Threads, Facebook or YouTube Shorts link in chat.' },
+  { name: '/setup avatar', cat: 'moderation', perm: 'manageGuild', vi: 'Đổi avatar của bot riêng trong server, hoặc đưa về mặc định.', en: 'Change the bot’s avatar in this server only, or reset it.' },
   { name: '/setup view', cat: 'moderation', perm: 'manageGuild', vi: 'Xem cấu hình hiện tại của server.', en: 'Show the server’s current settings.' },
   { name: '/setup disable', cat: 'moderation', perm: 'manageGuild', vi: 'Tắt Spam Catch và gỡ bảng cảnh báo khỏi kênh bẫy.', en: 'Turn off Spam Catch and remove the warning panel from the honeypot channel.' },
 
